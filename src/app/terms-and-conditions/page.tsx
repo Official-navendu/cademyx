@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FileText, Mail, Clock, MapPin, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { FileText, Mail, Clock, MapPin, ArrowLeft, CheckCircle2, Phone } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { CONTACT_INFO } from '@/lib/constants';
 import { constructMetadata } from '@/lib/metadata';
@@ -223,7 +223,7 @@ export default function TermsAndConditionsPage() {
               13. Governing Law &amp; Jurisdiction
             </h2>
             <p>
-              These Terms &amp; Conditions and any disputes arising out of or related to your use of CademyX shall be governed by and construed in accordance with the substantive laws of India. Any legal action or proceeding shall be brought exclusively in the competent courts having jurisdiction in Ghaziabad / Uttar Pradesh, India.
+              These Terms &amp; Conditions and any disputes arising out of or related to your use of CademyX shall be governed by and construed in accordance with the substantive laws of India. Any legal action or proceeding shall be brought exclusively in the competent courts having jurisdiction in Gautam Buddha Nagar (Noida) / Uttar Pradesh, India.
             </p>
           </section>
 
@@ -250,6 +250,15 @@ export default function TermsAndConditionsPage() {
                 <MapPin className="h-4 w-4 text-[#182A9A] shrink-0 mt-0.5" />
                 <span>
                   <strong>CademyX Administrative Headquarters:</strong> {CONTACT_INFO.address}
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="h-4 w-4 text-[#182A9A] shrink-0" />
+                <span>
+                  <strong>Official Contact Line:</strong>{' '}
+                  <a href={`tel:${CONTACT_INFO.phoneTel}`} className="text-[#182A9A] font-semibold hover:underline">
+                    {CONTACT_INFO.phone}
+                  </a>
                 </span>
               </div>
               <div className="flex items-center gap-3">

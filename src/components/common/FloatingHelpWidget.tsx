@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { MessageSquare, HelpCircle, X, Mail, Calendar, ArrowRight } from 'lucide-react';
+import { MessageSquare, HelpCircle, X, Mail, Calendar, ArrowRight, Phone } from 'lucide-react';
 import { CONTACT_INFO } from '@/lib/constants';
 import { EnquiryModal } from './EnquiryModal';
 
@@ -149,6 +149,30 @@ export const FloatingHelpWidget: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-[11px] text-[#6573A8] truncate">{CONTACT_INFO.primaryEmail}</p>
+                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#6573A8] group-hover:text-[#182A9A] shrink-0 transition-colors" />
+                </a>
+
+                {/* 4. Call Advisory Action */}
+                <a
+                  href={`tel:${CONTACT_INFO.phoneTel}`}
+                  onClick={handleClose}
+                  className="group flex items-center gap-3 p-2.5 rounded-xl bg-[#F3F5FF] hover:bg-[#DCE3FF]/40 border border-[#DCE3FF] hover:border-[#182A9A]/40 transition-all cursor-pointer text-left"
+                  aria-label={`Call academic advisor directly at ${CONTACT_INFO.phone}`}
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#182A9A] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-[#101F70] group-hover:text-[#182A9A] transition-colors">
+                        Call Advisory
+                      </span>
+                      <span className="text-[9px] font-mono text-[#6573A8]">
+                        Direct
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#6573A8] truncate">{CONTACT_INFO.phone}</p>
                   </div>
                   <ArrowRight className="w-3.5 h-3.5 text-[#6573A8] group-hover:text-[#182A9A] shrink-0 transition-colors" />
                 </a>

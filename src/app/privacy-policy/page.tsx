@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShieldCheck, Mail, Clock, MapPin, ArrowLeft, Lock, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Mail, Clock, MapPin, ArrowLeft, Lock, CheckCircle2, Phone } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { CONTACT_INFO } from '@/lib/constants';
 import { constructMetadata } from '@/lib/metadata';
@@ -338,6 +338,15 @@ export default function PrivacyPolicyPage() {
                   <strong>Official Privacy Desk:</strong>{' '}
                   <a href={`mailto:${CONTACT_INFO.primaryEmail}`} className="text-[#182A9A] font-semibold hover:underline">
                     {CONTACT_INFO.primaryEmail}
+                  </a>
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="h-4 w-4 text-[#182A9A] shrink-0" />
+                <span>
+                  <strong>Official Contact Line:</strong>{' '}
+                  <a href={`tel:${CONTACT_INFO.phoneTel}`} className="text-[#182A9A] font-semibold hover:underline">
+                    {CONTACT_INFO.phone}
                   </a>
                 </span>
               </div>

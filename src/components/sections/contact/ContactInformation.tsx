@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Clock, ShieldCheck, Sparkles } from 'lucide-react';
+import { Mail, MapPin, Phone, Clock, ShieldCheck, Sparkles } from 'lucide-react';
 import { contactPageData } from '@/data/contact';
 import { staggerContainer, fadeUp, defaultViewport } from '@/lib/motion';
 
@@ -32,7 +32,12 @@ export const ContactInformation: React.FC = () => {
       {/* Channel Cards */}
       <div className="space-y-4">
         {contactPageData.contactChannels.map((channel) => {
-          const Icon = channel.iconName === 'Mail' ? Mail : MapPin;
+          const Icon =
+            channel.iconName === 'Mail'
+              ? Mail
+              : channel.iconName === 'Phone'
+              ? Phone
+              : MapPin;
 
           return (
             <motion.div

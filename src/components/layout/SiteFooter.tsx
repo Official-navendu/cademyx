@@ -1,11 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, MapPin, Clock, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, Clock, ShieldCheck, Phone, ChevronDown } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { CONTACT_INFO } from '@/lib/constants';
+import { cn } from '@/lib/utils';
 const FOOTER_PROGRAMS_LEFT = [
   { title: 'Honorary Doctorate', href: '/programs/honorary-doctorate' },
   { title: 'PhD Admission Program', href: '/programs/phd-admission-program' },
@@ -45,6 +46,23 @@ export const SiteFooter: React.FC = () => {
     getServerSnapshot
   );
 
+  const [openSections, setOpenSections] = useState<{
+    explore: boolean;
+    programs: boolean;
+    support: boolean;
+  }>({
+    explore: false,
+    programs: false,
+    support: false,
+  });
+
+  const toggleSection = (section: 'explore' | 'programs' | 'support') => {
+    setOpenSections((prev) => ({
+      ...prev,
+      [section]: !prev[section],
+    }));
+  };
+
   return (
     <footer className="relative bg-[#101F70] text-white border-t border-[#DCE3FF]/20 mt-auto overflow-hidden">
       {/* Top Section Border Accent */}
@@ -62,11 +80,11 @@ export const SiteFooter: React.FC = () => {
 
       <Container size="default" className="relative z-10">
         {/* Main Grid: Brand, Explore, Programs, Support + Contact */}
-        <div className="pt-10 sm:pt-12 lg:pt-14 pb-6 sm:pb-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8">
+        <div className="pt-10 sm:pt-12 lg:pt-14 pb-6 sm:pb-8 flex flex-col gap-0 lg:grid lg:grid-cols-12 lg:gap-8">
           {/* ========================================================= */}
-          {/* Column 1 — Brand (lg:col-span-4)                          */}
+          {/* Column 1 — Brand (lg:col-span-4) — ALWAYS OPEN            */}
           {/* ========================================================= */}
-          <div className="md:col-span-2 lg:col-span-4 flex flex-col space-y-4">
+          <div className="lg:col-span-4 flex flex-col space-y-4 pb-6 lg:pb-0">
             <Link
               href="/"
               className="inline-block focus-visible:outline-2 focus-visible:outline-[#DCE3FF] rounded-lg transition-transform hover:opacity-95 w-fit"
@@ -113,11 +131,11 @@ export const SiteFooter: React.FC = () => {
 
                 {/* Instagram */}
                 <a
-                  href="https://instagram.com"
+                  href={CONTACT_INFO.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Visit Instagram (CademyX academic life)"
-                  title="Instagram: CademyX"
+                  aria-label="Visit Instagram (CademyX official profile)"
+                  title="Instagram: @cademyx_"
                   className="w-9 h-9 rounded-xl text-white flex items-center justify-center hover:opacity-90 hover:scale-105 transition-all shadow-xs bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -158,142 +176,228 @@ export const SiteFooter: React.FC = () => {
 
           {/* ========================================================= */}
           {/* Column 2 — Explore (lg:col-span-2)                        */}
+          {/* Accordion on Mobile & Tablet, Static on Desktop           */}
           {/* ========================================================= */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#DCE3FF] mb-3 sm:mb-4">
-              Explore
-            </h3>
-            <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm">
-              <li>
-                <Link
-                  href="/"
-                  className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
-                >
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/programs"
-                  className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
-                >
-                  Programs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
+          <div className="border-t border-[#DCE3FF]/15 lg:border-t-0 lg:col-span-2">
+            <button
+              type="button"
+              onClick={() => toggleSection('explore')}
+              aria-expanded={openSections.explore}
+              aria-controls="footer-accordion-explore"
+              className="w-full flex items-center justify-between text-left py-3.5 lg:py-0 cursor-pointer lg:cursor-default lg:pointer-events-none group"
+            >
+              <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#DCE3FF] group-hover:text-white lg:group-hover:text-[#DCE3FF] transition-colors lg:mb-4">
+                Explore
+              </h3>
+              <ChevronDown
+                className={cn(
+                  'w-4 h-4 text-[#DCE3FF]/70 transition-transform duration-300 ease-out lg:hidden',
+                  openSections.explore && 'rotate-180 text-white'
+                )}
+                aria-hidden="true"
+              />
+            </button>
+
+            <div
+              id="footer-accordion-explore"
+              className={cn(
+                'grid transition-all duration-300 ease-in-out',
+                openSections.explore
+                  ? 'grid-rows-[1fr] opacity-100 pb-4'
+                  : 'grid-rows-[0fr] opacity-0 lg:grid-rows-[1fr] lg:opacity-100 lg:pb-0'
+              )}
+            >
+              <div className="overflow-hidden min-h-0 lg:overflow-visible">
+                <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm pt-1 lg:pt-0">
+                  <li>
+                    <Link
+                      href="/"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                    >
+                      Home
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/about"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                    >
+                      About
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/blog"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                    >
+                      Blog
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/programs"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                    >
+                      Programs
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/contact"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                    >
+                      Contact
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
 
           {/* ========================================================= */}
           {/* Column 3 — Programs (lg:col-span-3)                       */}
+          {/* Accordion on Mobile & Tablet, Static on Desktop           */}
           {/* Divided into two equal-width sub-columns (50%–50%)        */}
           {/* ========================================================= */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#DCE3FF] mb-3 sm:mb-4">
-              Programs
-            </h3>
+          <div className="border-t border-[#DCE3FF]/15 lg:border-t-0 lg:col-span-3">
+            <button
+              type="button"
+              onClick={() => toggleSection('programs')}
+              aria-expanded={openSections.programs}
+              aria-controls="footer-accordion-programs"
+              className="w-full flex items-center justify-between text-left py-3.5 lg:py-0 cursor-pointer lg:cursor-default lg:pointer-events-none group"
+            >
+              <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#DCE3FF] group-hover:text-white lg:group-hover:text-[#DCE3FF] transition-colors lg:mb-4">
+                Programs
+              </h3>
+              <ChevronDown
+                className={cn(
+                  'w-4 h-4 text-[#DCE3FF]/70 transition-transform duration-300 ease-out lg:hidden',
+                  openSections.programs && 'rotate-180 text-white'
+                )}
+                aria-hidden="true"
+              />
+            </button>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 sm:gap-x-5 gap-y-1.5 sm:gap-y-0">
-              {/* Left Sub-Column (50%) — 12 Items */}
-              <ul className="space-y-1.5 text-xs">
-                {FOOTER_PROGRAMS_LEFT.map((program) => (
-                  <li key={program.href}>
-                    <Link
-                      href={program.href}
-                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5 leading-snug"
-                    >
-                      {program.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <div
+              id="footer-accordion-programs"
+              className={cn(
+                'grid transition-all duration-300 ease-in-out',
+                openSections.programs
+                  ? 'grid-rows-[1fr] opacity-100 pb-4'
+                  : 'grid-rows-[0fr] opacity-0 lg:grid-rows-[1fr] lg:opacity-100 lg:pb-0'
+              )}
+            >
+              <div className="overflow-hidden min-h-0 lg:overflow-visible pt-1 lg:pt-0">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 sm:gap-x-5 gap-y-1.5 sm:gap-y-0">
+                  {/* Left Sub-Column (50%) — 12 Items */}
+                  <ul className="space-y-1.5 text-xs">
+                    {FOOTER_PROGRAMS_LEFT.map((program) => (
+                      <li key={program.href}>
+                        <Link
+                          href={program.href}
+                          className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5 leading-snug"
+                        >
+                          {program.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
 
-              {/* Right Sub-Column (50%) — 10 Items */}
-              <ul className="space-y-1.5 text-xs">
-                {FOOTER_PROGRAMS_RIGHT.map((program) => (
-                  <li key={program.href}>
-                    <Link
-                      href={program.href}
-                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5 leading-snug"
-                    >
-                      {program.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                  {/* Right Sub-Column (50%) — 10 Items */}
+                  <ul className="space-y-1.5 text-xs">
+                    {FOOTER_PROGRAMS_RIGHT.map((program) => (
+                      <li key={program.href}>
+                        <Link
+                          href={program.href}
+                          className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5 leading-snug"
+                        >
+                          {program.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* ========================================================= */}
           {/* Column 4 & 5 — Support & Contact (lg:col-span-3)          */}
-          {/* Contact moved immediately below Support                   */}
+          {/* Support is Accordion on Mobile & Tablet; Contact is       */}
+          {/* ALWAYS OPEN below it at all times.                        */}
           {/* ========================================================= */}
-          <div className="lg:col-span-3 space-y-7">
-            {/* Support */}
+          <div className="border-t border-[#DCE3FF]/15 lg:border-t-0 lg:col-span-3 lg:space-y-7">
+            {/* Support (Accordion on Mobile & Tablet) */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#DCE3FF] mb-3 sm:mb-4">
-                Support
-              </h3>
-              <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm">
-                <li>
-                  <Link
-                    href="/privacy-policy"
-                    className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
-                  >
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/cookie-policy"
-                    className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
-                  >
-                    Cookie Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/terms-and-conditions"
-                    className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
-                  >
-                    Terms &amp; Conditions
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/cookie-preferences"
-                    className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
-                  >
-                    Cookie Preferences
-                  </Link>
-                </li>
-              </ul>
+              <button
+                type="button"
+                onClick={() => toggleSection('support')}
+                aria-expanded={openSections.support}
+                aria-controls="footer-accordion-support"
+                className="w-full flex items-center justify-between text-left py-3.5 lg:py-0 cursor-pointer lg:cursor-default lg:pointer-events-none group"
+              >
+                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#DCE3FF] group-hover:text-white lg:group-hover:text-[#DCE3FF] transition-colors lg:mb-4">
+                  Support
+                </h3>
+                <ChevronDown
+                  className={cn(
+                    'w-4 h-4 text-[#DCE3FF]/70 transition-transform duration-300 ease-out lg:hidden',
+                    openSections.support && 'rotate-180 text-white'
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <div
+                id="footer-accordion-support"
+                className={cn(
+                  'grid transition-all duration-300 ease-in-out',
+                  openSections.support
+                    ? 'grid-rows-[1fr] opacity-100 pb-4'
+                    : 'grid-rows-[0fr] opacity-0 lg:grid-rows-[1fr] lg:opacity-100 lg:pb-0'
+                )}
+              >
+                <div className="overflow-hidden min-h-0 lg:overflow-visible">
+                  <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm pt-1 lg:pt-0">
+                    <li>
+                      <Link
+                        href="/privacy-policy"
+                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                      >
+                        Privacy Policy
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/cookie-policy"
+                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                      >
+                        Cookie Policy
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/terms-and-conditions"
+                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                      >
+                        Terms &amp; Conditions
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/cookie-preferences"
+                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                      >
+                        Cookie Preferences
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </div>
 
-            {/* Contact (Immediately below Support) */}
+            {/* Contact (ALWAYS OPEN on Mobile, Tablet & Desktop) */}
             <div className="pt-6 border-t border-[#DCE3FF]/20">
               <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#DCE3FF] mb-3 sm:mb-4">
                 Contact
@@ -310,6 +414,18 @@ export const SiteFooter: React.FC = () => {
                       {CONTACT_INFO.primaryEmail}
                     </a>
                   </div>
+                </li>
+
+                {/* Official Telephone Number */}
+                <li className="flex items-start gap-2.5">
+                  <Phone className="h-4 w-4 text-[#DCE3FF] shrink-0 mt-0.5" aria-hidden="true" />
+                  <a
+                    href={`tel:${CONTACT_INFO.phoneTel}`}
+                    className="hover:text-white transition-colors truncate underline-offset-4 hover:underline font-medium"
+                    aria-label={`Call CademyX academic advisory at ${CONTACT_INFO.phone}`}
+                  >
+                    {CONTACT_INFO.phone}
+                  </a>
                 </li>
 
                 {/* Business Address */}

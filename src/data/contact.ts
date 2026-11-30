@@ -18,6 +18,15 @@ export const contactPageData = {
       iconName: 'Mail',
     },
     {
+      id: 'channel-phone',
+      title: 'Telephone Advisory',
+      value: CONTACT_INFO.phone,
+      href: `tel:${CONTACT_INFO.phoneTel}`,
+      description: 'Direct telephone line for admissions guidance, syllabus clarifications, and urgent inquiries.',
+      note: 'Monday to Saturday, 9:00 AM to 8:00 PM',
+      iconName: 'Phone',
+    },
+    {
       id: 'channel-office',
       title: 'Advisory Office',
       value: CONTACT_INFO.address,
