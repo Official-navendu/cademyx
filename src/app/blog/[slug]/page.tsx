@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -49,7 +49,40 @@ export async function generateMetadata({
   });
 }
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
+function BlogPostLoadingSkeleton() {
+  return (
+    <article className="bg-white min-h-screen">
+      <section className="relative overflow-hidden bg-[#101F70] py-10 sm:py-14 lg:py-16 text-white border-b border-[#DCE3FF]/20">
+        <Container size="default">
+          <div className="max-w-4xl space-y-4 animate-pulse">
+            <div className="h-6 w-32 bg-white/20 rounded-full" />
+            <div className="h-10 w-3/4 bg-white/20 rounded-xl" />
+            <div className="h-4 w-1/3 bg-white/10 rounded" />
+          </div>
+        </Container>
+      </section>
+      <div className="py-12 bg-white">
+        <Container size="default">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 animate-pulse">
+            <div className="lg:col-span-8 space-y-6">
+              <div className="aspect-[16/9] bg-slate-100 rounded-3xl" />
+              <div className="space-y-4 pt-4">
+                <div className="h-4 bg-slate-100 rounded w-full" />
+                <div className="h-4 bg-slate-100 rounded w-5/6" />
+                <div className="h-4 bg-slate-100 rounded w-4/6" />
+              </div>
+            </div>
+            <div className="lg:col-span-4 space-y-6">
+              <div className="h-72 bg-slate-100 rounded-2xl" />
+            </div>
+          </div>
+        </Container>
+      </div>
+    </article>
+  );
+}
+
+async function BlogPostContent({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
 
@@ -314,5 +347,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </Container>
       </div>
     </article>
+  );
+}
+
+export default function BlogPostPage({ params }: BlogPostPageProps) {
+  return (
+    <Suspense fallback={<BlogPostLoadingSkeleton />}>
+      <BlogPostContent params={params} />
+    </Suspense>
   );
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -44,7 +44,35 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-export default async function ProgramCategoryDetailPage({ params }: PageProps) {
+function CategoryLoadingSkeleton() {
+  return (
+    <main className="min-h-screen bg-white">
+      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 bg-gradient-to-b from-[#101F70] via-[#101F70] to-[#0A1445] text-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-pulse">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="h-6 w-36 bg-white/20 rounded-full" />
+              <div className="h-10 w-2/3 bg-white/20 rounded-xl" />
+              <div className="h-5 w-1/2 bg-white/10 rounded" />
+              <div className="h-20 w-full bg-white/10 rounded-xl" />
+            </div>
+            <div className="lg:col-span-5">
+              <div className="aspect-[16/11] rounded-2xl bg-white/10" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="py-16 bg-[#F3F5FF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-pulse grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="h-40 bg-white rounded-2xl border border-[#DCE3FF]" />
+          <div className="h-40 bg-white rounded-2xl border border-[#DCE3FF]" />
+        </div>
+      </div>
+    </main>
+  );
+}
+
+async function ProgramCategoryDetailContent({ params }: PageProps) {
   const { categorySlug } = await params;
   const data = CATEGORIES_DETAIL_DATA[categorySlug];
 
@@ -356,5 +384,13 @@ export default async function ProgramCategoryDetailPage({ params }: PageProps) {
         </Container>
       </section>
     </main>
+  );
+}
+
+export default function ProgramCategoryDetailPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<CategoryLoadingSkeleton />}>
+      <ProgramCategoryDetailContent params={params} />
+    </Suspense>
   );
 }

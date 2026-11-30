@@ -213,9 +213,9 @@ export const ProgramDetails: React.FC<ProgramDetailsProps> = ({ program }) => {
       <div className="py-12 sm:py-16 lg:py-20 bg-white bg-grain">
         <Container size="default" className="relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Left Sticky Sidebar (4 cols on lg, ordered 1st on desktop, 2nd on mobile) */}
+            {/* Left Sidebar (4 cols on lg, ordered 1st on desktop, 2nd on mobile) */}
             <aside className="lg:col-span-4 order-2 lg:order-1">
-              <div className="lg:sticky lg:top-24 max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto no-scrollbar space-y-6">
+              <div className="space-y-6">
                 {/* Factsheet Card */}
                 <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#DCE3FF] shadow-lg relative overflow-hidden group">
                   <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#101F70] via-[#182A9A] to-[#101F70]" />

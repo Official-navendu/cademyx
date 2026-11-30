@@ -3044,28 +3044,30 @@ export const programs: Program[] = [
     "slug": "honorary-doctorate",
     "title": "Honorary Doctorate",
     "category": "Doctorate",
-    "discipline": "Leadership & Humanities",
-    "shortDescription": "For established professionals.",
-    "description": "Distinguished academic and professional recognition honoring exceptional lifetime achievement, public service, and pioneering leadership across industry, science, and the humanities. Candidates undergo rigorous dossier evaluation by senior academic steering committees.",
-    "badge": "PRESTIGIOUS",
-    "image": "/assets/images/hero/programs/honorary-doctorate.jpg",
+    "discipline": "Across diverse domains",
+    "shortDescription": "A distinguished recognition of achievement, leadership and lasting impact.",
+    "description": "An Honorary Doctorate is a distinguished academic recognition conferred by a university or authorised awarding institution to acknowledge exceptional accomplishments, professional excellence, leadership and meaningful contribution to society. Unlike an earned doctorate, honorary recognition rests on distinguished achievement, not on coursework or a thesis.",
+    "badge": "DISTINCTION",
+    "image": "/assets/images/programs/honorary-doctorate-hero.jpg",
     "highlights": [
-      "Distinguished Laureate",
-      "Dossier Committee Review",
-      "Global Academic Convocation"
+      "Distinguished Recognition",
+      "Nomination and Institutional Evaluation",
+      "30–45 Working Days*"
     ],
-    "duration": "Executive Nomination",
-    "format": "Executive Track",
-    "eligibility": "Established senior leaders, distinguished scholars, industry pioneers, and philanthropists with 15+ years of verified contribution",
+    "duration": "30–45 working days*",
+    "format": "Nomination and institutional evaluation",
+    "eligibility": "Distinguished professionals, business leaders, senior executives, academicians, innovators, philanthropists and others with demonstrable contributions",
     "learningOutcomes": [
-      "Comprehensive scholastic dossier compilation and peer review validation",
-      "Formal credential conferral and induction into the international CademyX Laureate Fellowship",
-      "Keynote representation at academic colloquiums and steering roundtables"
+      "Professional achievement assessment and profile evaluation",
+      "Comprehensive nomination documentation and achievement portfolio development",
+      "Institutional eligibility mapping and formal coordination"
     ],
     "curriculumHighlights": [
-      "Candidate achievement dossier audit",
-      "Institutional credentials validation and verification",
-      "Conferral ceremony and laureate register publication"
+      "Professional profile assessment",
+      "Achievement portfolio",
+      "Institutional eligibility mapping",
+      "Formal nomination and review",
+      "Recognition and conferment"
     ],
     "featured": false,
     "categorySlug": "doctorate"

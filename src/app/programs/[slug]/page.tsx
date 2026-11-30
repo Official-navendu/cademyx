@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { notFound, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { programs, getProgramBySlug } from '@/data/programs';
 import { CATEGORY_SLUGS } from '@/data/categories';
 import { ProgramDetails } from '@/components/sections/programs/ProgramDetails';
+import { HonoraryDoctorateDetails } from '@/components/sections/programs/HonoraryDoctorateDetails';
 import { constructMetadata } from '@/lib/metadata';
 import { BRAND } from '@/lib/constants';
 
@@ -34,6 +35,16 @@ export async function generateMetadata({
     notFound();
   }
 
+  if (slug === 'honorary-doctorate') {
+    return constructMetadata({
+      title: 'Honorary Doctorate Recognition — CademyX',
+      description:
+        'A distinguished recognition of achievement, leadership and lasting impact. CademyX provides structured professional profile assessment, nomination documentation and institutional coordination support.',
+      canonical: '/programs/honorary-doctorate',
+      type: 'article',
+    });
+  }
+
   const cleanDescription =
     program.description.length > 155
       ? `${program.description.slice(0, 152)}...`
@@ -47,7 +58,51 @@ export async function generateMetadata({
   });
 }
 
-export default async function ProgramDetailPage({
+function ProgramDetailLoadingSkeleton() {
+  return (
+    <main className="min-h-screen bg-white">
+      {/* Hero Shell Skeleton */}
+      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 bg-gradient-to-b from-[#101F70] via-[#101F70] to-[#0A1445] text-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center animate-pulse">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="h-6 w-36 bg-white/20 rounded-full" />
+              <div className="h-10 w-3/4 bg-white/20 rounded-xl" />
+              <div className="h-5 w-1/2 bg-white/10 rounded" />
+              <div className="h-16 w-full bg-white/10 rounded-xl" />
+              <div className="flex gap-3 pt-4">
+                <div className="h-11 w-44 bg-white/20 rounded-xl" />
+                <div className="h-11 w-44 bg-white/10 rounded-xl" />
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="aspect-[4/3] rounded-2xl bg-white/10" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Body Shell Skeleton */}
+      <div className="py-12 sm:py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 animate-pulse">
+            <div className="lg:col-span-4 space-y-6">
+              <div className="h-80 bg-slate-100 rounded-3xl border border-[#DCE3FF]" />
+              <div className="h-60 bg-slate-100 rounded-3xl border border-[#DCE3FF]" />
+            </div>
+            <div className="lg:col-span-8 space-y-6">
+              <div className="h-44 bg-slate-100 rounded-2xl border border-[#DCE3FF]" />
+              <div className="h-64 bg-slate-100 rounded-2xl border border-[#DCE3FF]" />
+              <div className="h-96 bg-slate-100 rounded-2xl border border-[#DCE3FF]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+async function ProgramDetailContent({
   params,
 }: ProgramDetailPageProps) {
   const { slug } = await params;
@@ -82,6 +137,18 @@ export default async function ProgramDetailPage({
     },
   };
 
+  if (slug === 'honorary-doctorate') {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(programJsonLd) }}
+        />
+        <HonoraryDoctorateDetails program={program} />
+      </>
+    );
+  }
+
   return (
     <>
       <script
@@ -90,5 +157,15 @@ export default async function ProgramDetailPage({
       />
       <ProgramDetails program={program} />
     </>
+  );
+}
+
+export default function ProgramDetailPage({
+  params,
+}: ProgramDetailPageProps) {
+  return (
+    <Suspense fallback={<ProgramDetailLoadingSkeleton />}>
+      <ProgramDetailContent params={params} />
+    </Suspense>
   );
 }
