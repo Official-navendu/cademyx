@@ -16,13 +16,13 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: 1,
     src: '/assets/images/hero/hero-slide-1.jpg',
-    alt: 'Confident university student on historic collegiate campus holding academic materials',
+    alt: 'Academic convocation ceremony with university rector in ceremonial regalia',
     caption: 'Campus Excellence & Collegiate Admissions',
   },
   {
     id: 2,
     src: '/assets/images/hero/hero-slide-2.jpg',
-    alt: 'Scholar exploring research and academic opportunities in modern university library',
+    alt: 'Academic degree conferral ceremony presenting Doctoris Honoris Causa distinction and scroll',
     caption: 'Scholarly Research & Academic Literature',
   },
   {
