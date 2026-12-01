@@ -5,6 +5,8 @@ import { programs, getProgramBySlug } from '@/data/programs';
 import { CATEGORY_SLUGS } from '@/data/categories';
 import { ProgramDetails } from '@/components/sections/programs/ProgramDetails';
 import { HonoraryDoctorateDetails } from '@/components/sections/programs/HonoraryDoctorateDetails';
+import { PhdAdmissionDetails } from '@/components/sections/programs/PhdAdmissionDetails';
+import { DbaProgramDetails } from '@/components/sections/programs/DbaProgramDetails';
 import { constructMetadata } from '@/lib/metadata';
 import { BRAND } from '@/lib/constants';
 
@@ -41,6 +43,26 @@ export async function generateMetadata({
       description:
         'A distinguished recognition of achievement, leadership and lasting impact. CademyX provides structured professional profile assessment, nomination documentation and institutional coordination support.',
       canonical: '/programs/honorary-doctorate',
+      type: 'article',
+    });
+  }
+
+  if (slug === 'phd-admission-program') {
+    return constructMetadata({
+      title: 'PhD Admission & Research Advisory — CademyX',
+      description:
+        'Explore doctoral opportunities aligned with your academic background, research interests and professional aspirations. Cademyx provides structured guidance through university selection, research proposal preparation, application documentation and admission coordination.',
+      canonical: '/programs/phd-admission-program',
+      type: 'article',
+    });
+  }
+
+  if (slug === 'dba-program') {
+    return constructMetadata({
+      title: 'Doctor of Business Administration (DBA) — CademyX',
+      description:
+        'A doctoral pathway for experienced professionals seeking to advance their expertise through strategic leadership, applied business research and evidence-based decision-making.',
+      canonical: '/programs/dba-program',
       type: 'article',
     });
   }
@@ -145,6 +167,30 @@ async function ProgramDetailContent({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(programJsonLd) }}
         />
         <HonoraryDoctorateDetails program={program} />
+      </>
+    );
+  }
+
+  if (slug === 'phd-admission-program') {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(programJsonLd) }}
+        />
+        <PhdAdmissionDetails program={program} />
+      </>
+    );
+  }
+
+  if (slug === 'dba-program') {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(programJsonLd) }}
+        />
+        <DbaProgramDetails program={program} />
       </>
     );
   }

@@ -98,7 +98,7 @@ export const Testimonials: React.FC = () => {
 
               <div className="mt-8 pt-5 border-t border-[#DCE3FF]/40 flex items-center justify-between">
                 <div>
-                  <h4 className="text-base font-bold text-[#101F70]">{testimonial.author}</h4>
+                  <h3 className="text-base font-bold text-[#101F70]">{testimonial.author}</h3>
                   <p className="text-xs sm:text-sm text-[#6573A8] mt-0.5">{testimonial.role}</p>
                   {testimonial.institution && (
                     <p className="text-xs text-[#182A9A] font-semibold mt-1">
@@ -156,9 +156,9 @@ export const Testimonials: React.FC = () => {
 
                 <div className="mt-6 pt-4 border-t border-[#DCE3FF]/40 flex items-center justify-between">
                   <div>
-                    <h4 className="text-sm font-bold text-[#101F70]">
+                    <h3 className="text-sm font-bold text-[#101F70]">
                       {testimonialsData[activeIndex].author}
-                    </h4>
+                    </h3>
                     <p className="text-xs text-[#6573A8] mt-0.5">
                       {testimonialsData[activeIndex].role}
                     </p>
@@ -179,19 +179,23 @@ export const Testimonials: React.FC = () => {
           </div>
 
           {/* Subtle Mobile Pagination Dots */}
-          <div className="flex items-center justify-center gap-2 mt-4">
+          <div className="flex items-center justify-center gap-1 mt-3">
             {testimonialsData.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Go to testimonial ${idx + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeIndex === idx
-                    ? 'w-6 bg-[#182A9A]'
-                    : 'w-2 bg-[#DCE3FF] hover:bg-[#6573A8]'
-                }`}
-              />
+                className="min-w-[24px] min-h-[24px] flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    activeIndex === idx
+                      ? 'w-6 bg-[#182A9A]'
+                      : 'w-2 bg-[#DCE3FF] hover:bg-[#6573A8]'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

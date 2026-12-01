@@ -61,7 +61,7 @@ export const SiteHeader: React.FC = () => {
               alt="CademyX — We Setup the Academic Matrix of Your True Aim."
               width={200}
               height={65}
-              priority
+              sizes="(max-width: 768px) 150px, 200px"
               className={cn(
                 'w-auto object-contain transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
                 isScrolled

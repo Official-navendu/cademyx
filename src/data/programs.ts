@@ -3077,31 +3077,33 @@ export const programs: Program[] = [
     "slug": "phd-admission-program",
     "title": "PhD Admission Program",
     "category": "Doctorate",
-    "discipline": "Academic Research",
-    "shortDescription": "Research excellence pathway.",
-    "description": "Comprehensive advisory engineered for aspiring doctoral researchers. From formulating rigorous research proposals to securing senior faculty supervision and competitive institutional funding at globally ranked research universities.",
+    "discipline": "Across diverse research disciplines",
+    "shortDescription": "Turn your research ambition into academic achievement.",
+    "description": "Explore doctoral opportunities aligned with your academic background, research interests and professional aspirations. Cademyx provides structured guidance through university selection, research proposal preparation, application documentation and admission coordination.",
     "badge": "POPULAR",
     "image": "/assets/images/hero/programs/phd-admission.jpg",
     "highlights": [
-      "Proposal Formulation",
-      "Advisor Alignment",
-      "Scholastic Publishing Guidance"
+      "University & Programme Mapping",
+      "Research Proposal Guidance",
+      "Admission Coordination"
     ],
-    "duration": "6–12 Months Advisory",
-    "format": "Research Mentorship",
-    "eligibility": "Master’s degree or exceptional bachelor’s graduate with demonstrated academic excellence and preliminary research intent",
+    "duration": "As prescribed by the awarding university",
+    "format": "Personalised admission and research guidance",
+    "eligibility": "A relevant Master’s degree or other qualification accepted under the university’s regulations. Entrance examinations or research experience may apply.",
     "learningOutcomes": [
-      "Publication-grade doctoral dissertation proposal design and defense preparation",
-      "Strategic alignment with prospective tenured research advisors and laboratory directors",
-      "Securing graduate assistantships, institutional fellowships, and competitive research grants"
+      "Academic profile assessment and eligibility guidance",
+      "Research proposal and statement of purpose preparation guidance",
+      "University shortlisting and admission process coordination"
     ],
     "curriculumHighlights": [
-      "Research question formulation and methodological literature reviews",
-      "Faculty alignment and strategic outreach protocol",
-      "Funding, institutional fellowship applications, and interview coaching"
+      "Research foundation and topic development",
+      "Literature review and conceptual framework",
+      "Research methodology and design",
+      "Research execution and academic evaluation",
+      "Dissertation development and final evaluation"
     ],
     "featured": true,
-    "featuredDescription": "A structured advisory track designed for scholars aiming to gain acceptance into selective doctoral programs globally. Led by senior academic mentors.",
+    "featuredDescription": "Structured doctoral guidance covering university selection, research proposal preparation, application documentation and admission coordination.",
     "categorySlug": "doctorate"
   },
   {
@@ -3109,28 +3111,28 @@ export const programs: Program[] = [
     "slug": "dba-program",
     "title": "DBA Program",
     "category": "Doctorate",
-    "discipline": "Executive Management",
-    "shortDescription": "Doctor of Business Administration.",
-    "description": "A prestigious terminal degree tailored for seasoned corporate executives and management consultants. Bridges empirical academic research with executive business leadership, culminating in an applied executive dissertation.",
+    "discipline": "Applied business",
+    "shortDescription": "Lead with insight. Research with purpose. Transform business.",
+    "description": "A doctoral pathway for experienced professionals seeking to advance their expertise through strategic leadership, applied business research and evidence-based decision-making.",
     "badge": "EXECUTIVE",
     "image": "/assets/images/hero/programs/dba-program.jpg",
     "highlights": [
-      "Executive Research Seminar",
-      "Applied Field Dissertation",
-      "Global Cohort Defense"
+      "Professional Doctorate",
+      "Applied Business Research",
+      "Working Professionals"
     ],
-    "duration": "3 Years",
-    "format": "Cohort-Based",
-    "eligibility": "Master’s degree (MBA, MS, or equivalent) plus minimum 8 years of progressive corporate management experience",
+    "duration": "Subject to selected university",
+    "format": "Research-led",
+    "eligibility": "A relevant master’s degree or equivalent qualification, professional or managerial experience where required, and a viable research interest",
     "learningOutcomes": [
-      "Application of rigorous empirical research methods to complex organizational challenges",
-      "Contribution of original executive frameworks to international management literature",
-      "Preparation for advisory board memberships, university adjunct professorships, and C-suite strategy"
+      "Evaluate complex organisational and management challenges",
+      "Apply advanced research methodologies to business problems",
+      "Formulate strategic recommendations using credible evidence"
     ],
     "curriculumHighlights": [
-      "Foundations of applied quantitative and qualitative organizational research",
-      "Theoretical foundations of strategic management and digital enterprise transformation",
-      "Executive dissertation synthesis, peer review, and doctoral defense"
+      "Advanced business and management",
+      "Research methodology and applied business analysis",
+      "Doctoral research development and dissertation evaluation"
     ],
     "featured": false,
     "categorySlug": "doctorate"

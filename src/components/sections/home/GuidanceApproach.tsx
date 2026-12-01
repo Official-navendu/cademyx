@@ -248,7 +248,11 @@ export const GuidanceApproach: React.FC = () => {
         {/* ============================================================ */}
         <div className="hidden lg:grid grid-cols-12 gap-8 xl:gap-12 items-start relative">
           {/* Left Column — 4 Sticky Advisory Cards (5 cols) */}
-          <div className="col-span-5 sticky top-28 self-start space-y-3.5 z-20">
+          <div
+            role="tablist"
+            aria-label="Advisory Frameworks"
+            className="col-span-5 sticky top-28 self-start space-y-3.5 z-20"
+          >
             <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#6573A8] px-1 mb-1">
               Select Advisory Framework
             </div>

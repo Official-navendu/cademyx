@@ -42,10 +42,16 @@ const HERO_SLIDES: HeroSlide[] = [
 export const HomeHeroSlider: React.FC = () => {
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isHydrated, setIsHydrated] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsHydrated(true), 120);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Scroll-linked progress for the layered stack animation
   const { scrollYProgress } = useScroll({
@@ -66,14 +72,17 @@ export const HomeHeroSlider: React.FC = () => {
   const stackCard2Rotate = useTransform(scrollYProgress, [0, 1], [2.2, -1]);
 
   const nextSlide = useCallback(() => {
+    setIsHydrated(true);
     setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
   }, []);
 
   const prevSlide = useCallback(() => {
+    setIsHydrated(true);
     setCurrent((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   }, []);
 
   const goToSlide = (index: number) => {
+    setIsHydrated(true);
     setCurrent(index);
   };
 
@@ -155,8 +164,8 @@ export const HomeHeroSlider: React.FC = () => {
     >
       {/* Scroll-Linked Stack Container */}
       <div className="relative w-full aspect-[4/3] sm:aspect-[16/11]">
-        {/* Layer 2: Deepest Stack Card (Hidden on reduced motion) */}
-        {!prefersReducedMotion && (
+        {/* Layer 2: Deepest Stack Card (Deferred post-paint & hidden on reduced motion) */}
+        {isHydrated && !prefersReducedMotion && (
           <motion.div
             style={{
               y: stackCard2Y,
@@ -176,8 +185,8 @@ export const HomeHeroSlider: React.FC = () => {
           </motion.div>
         )}
 
-        {/* Layer 1: Mid Stack Card (Hidden on reduced motion) */}
-        {!prefersReducedMotion && (
+        {/* Layer 1: Mid Stack Card (Deferred post-paint & hidden on reduced motion) */}
+        {isHydrated && !prefersReducedMotion && (
           <motion.div
             style={{
               y: stackCard1Y,
@@ -202,8 +211,9 @@ export const HomeHeroSlider: React.FC = () => {
           style={prefersReducedMotion ? {} : { y: mainCardY, scale: mainCardScale }}
           className="relative w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl bg-[#F3F5FF] border border-[#DCE3FF]"
         >
-          {/* Seamless Crossfade Image Stack — No Dark Overlays, No Black Gaps */}
+          {/* Seamless Crossfade Image Stack — Slide 0 loads immediately with high priority; Slides 1..3 mount right after initial paint */}
           {HERO_SLIDES.map((slide, idx) => {
+            if (!isHydrated && idx > 0) return null;
             const isActive = idx === current;
             return (
               <div
@@ -221,7 +231,8 @@ export const HomeHeroSlider: React.FC = () => {
                   alt={slide.alt}
                   fill
                   priority={idx === 0}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 670px"
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 55vw, 670px"
                   className="object-cover object-center select-none"
                 />
               </div>
@@ -262,7 +273,7 @@ export const HomeHeroSlider: React.FC = () => {
 
       {/* Restrained Slide Pagination Indicators */}
       <div
-        className="flex items-center justify-center gap-2 mt-4"
+        className="flex items-center justify-center gap-1 mt-3"
         role="tablist"
         aria-label="Hero slider pagination"
       >
@@ -276,12 +287,16 @@ export const HomeHeroSlider: React.FC = () => {
               aria-selected={isActive}
               aria-label={`Go to slide ${idx + 1}`}
               onClick={() => goToSlide(idx)}
-              className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#182A9A] cursor-pointer ${
-                isActive
-                  ? 'w-8 bg-[#182A9A] shadow-xs'
-                  : 'w-2 bg-[#DCE3FF] hover:bg-[#6573A8]'
-              }`}
-            />
+              className="min-w-[24px] min-h-[24px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#182A9A] rounded-full cursor-pointer"
+            >
+              <span
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  isActive
+                    ? 'w-8 bg-[#182A9A] shadow-xs'
+                    : 'w-2 bg-[#DCE3FF] hover:bg-[#6573A8]'
+                }`}
+              />
+            </button>
           );
         })}
       </div>

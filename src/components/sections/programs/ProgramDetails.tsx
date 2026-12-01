@@ -215,6 +215,7 @@ export const ProgramDetails: React.FC<ProgramDetailsProps> = ({ program }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left Sidebar (4 cols on lg, ordered 1st on desktop, 2nd on mobile) */}
             <aside className="lg:col-span-4 order-2 lg:order-1">
+              <h2 className="sr-only">Program Factsheet &amp; Advisory Summary</h2>
               <div className="space-y-6">
                 {/* Factsheet Card */}
                 <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#DCE3FF] shadow-lg relative overflow-hidden group">

@@ -185,9 +185,9 @@ export const FeaturedPrograms: React.FC = () => {
             <span className="text-xs font-bold text-[#DCE3FF] uppercase tracking-wider block mb-1">
               Full Program Directory
             </span>
-            <h4 className="text-xl sm:text-2xl font-extrabold text-white">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white">
               Looking for a tailored curriculum or specific specialization?
-            </h4>
+            </h3>
             <p className="mt-1.5 text-xs sm:text-sm text-[#DCE3FF]/90">
               Explore our full catalog across 15 subject disciplines, doctorate pathways, and professional credentials.
             </p>

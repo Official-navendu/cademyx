@@ -35,7 +35,7 @@ export const ContactHero: React.FC = () => {
 
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="mt-4 sm:mt-5 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
         >
@@ -125,7 +125,8 @@ export const ContactHero: React.FC = () => {
                     alt="CademyX Welcoming Modern Academic Consultation Lounge and Advisory Setting"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    fetchPriority="high"
+                    sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 448px, 460px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   {/* Dark Navy Gradient Overlay at Bottom */}

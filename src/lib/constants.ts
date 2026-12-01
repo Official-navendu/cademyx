@@ -55,7 +55,7 @@ export const CONTACT_INFO = {
   social: {
     instagram: 'https://www.instagram.com/cademyx_?jplx=M2R6d3d5a3F5Z2lt',
     facebook: 'https://facebook.com',
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/company/cademy-x/',
     twitter: 'https://x.com',
   },
 } as const;

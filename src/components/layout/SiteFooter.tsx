@@ -145,10 +145,10 @@ export const SiteFooter: React.FC = () => {
 
                 {/* LinkedIn */}
                 <a
-                  href="https://linkedin.com"
+                  href={CONTACT_INFO.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Visit LinkedIn (CademyX Network)"
+                  aria-label="Visit LinkedIn (CademyX company profile)"
                   title="LinkedIn: CademyX"
                   className="w-9 h-9 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center hover:opacity-90 hover:scale-105 transition-all shadow-xs"
                 >
@@ -453,12 +453,23 @@ export const SiteFooter: React.FC = () => {
           className="relative w-full overflow-hidden flex items-center justify-center select-none pointer-events-none py-1 sm:py-2 my-0"
           aria-hidden="true"
         >
-          <span
-            style={{ fontSize: 'clamp(2.75rem, 8.2vw, 6.75rem)' }}
-            className="font-black uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white/[0.04] leading-none whitespace-nowrap text-center font-sans max-w-full"
+          <svg
+            viewBox="0 0 1000 120"
+            className="w-full max-w-[920px] h-auto text-white/[0.04] fill-current font-sans font-black"
+            role="presentation"
+            aria-hidden="true"
           >
-            CADEMYX
-          </span>
+            <text
+              x="500"
+              y="96"
+              textAnchor="middle"
+              fontSize="102"
+              fontWeight="900"
+              letterSpacing="20"
+            >
+              CADEMYX
+            </text>
+          </svg>
         </div>
 
         {/* ========================================================= */}

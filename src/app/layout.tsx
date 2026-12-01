@@ -92,7 +92,7 @@ export default function RootLayout({
     sameAs: [
       'https://facebook.com',
       CONTACT_INFO.social.instagram,
-      'https://linkedin.com',
+      CONTACT_INFO.social.linkedin,
       'https://x.com',
     ],
   };

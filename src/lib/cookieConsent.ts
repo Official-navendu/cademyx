@@ -8,18 +8,32 @@ import {
   OPEN_COOKIE_PREFERENCES_EVENT,
 } from '@/types/cookie';
 
+let cachedRawConsent: string | null = null;
+let cachedParsedConsent: StoredCookieConsent | null = null;
+
 /**
  * Returns currently stored consent or null if visitor has not recorded preferences yet.
+ * Memoized by raw localStorage string so useSyncExternalStore receives a stable reference.
  */
 export function getStoredConsent(): StoredCookieConsent | null {
   if (typeof window === 'undefined') return null;
 
   try {
     const raw = localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
-    if (!raw) return null;
+    if (!raw) {
+      cachedRawConsent = null;
+      cachedParsedConsent = null;
+      return null;
+    }
+
+    if (raw === cachedRawConsent) {
+      return cachedParsedConsent;
+    }
 
     const parsed = JSON.parse(raw) as StoredCookieConsent;
     if (parsed && parsed.version === COOKIE_CONSENT_CURRENT_VERSION) {
+      cachedRawConsent = raw;
+      cachedParsedConsent = parsed;
       return parsed;
     }
     return null;

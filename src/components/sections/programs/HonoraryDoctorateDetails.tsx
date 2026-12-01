@@ -169,7 +169,7 @@ export const HonoraryDoctorateDetails: React.FC<HonoraryDoctorateDetailsProps> =
 
           <motion.div
             variants={staggerContainer}
-            initial="hidden"
+            initial={false}
             animate="visible"
             className="mt-4 sm:mt-5 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
@@ -301,7 +301,8 @@ export const HonoraryDoctorateDetails: React.FC<HonoraryDoctorateDetailsProps> =
                       alt="Honorary Doctorate Recognition at CademyX"
                       fill
                       priority
-                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      fetchPriority="high"
+                      sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 448px, 460px"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#101F70]/85 via-transparent to-transparent pointer-events-none" />
@@ -335,6 +336,7 @@ export const HonoraryDoctorateDetails: React.FC<HonoraryDoctorateDetailsProps> =
             {/* LEFT SIDEBAR (lg:col-span-4)                                        */}
             {/* =================================================================== */}
             <aside className="lg:col-span-4 order-2 lg:order-1">
+              <h2 className="sr-only">Honorary Doctorate Quick Information</h2>
               <div className="space-y-6">
                 {/* 1. Factsheet Card: Honorary Doctorate at a glance */}
                 <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#DCE3FF] shadow-lg relative overflow-hidden group">

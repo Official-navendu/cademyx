@@ -874,10 +874,10 @@ export const DOCTORATE_TRACKS_META = [
     "badge": "POPULAR",
     "category": "Doctorate",
     "image": "/assets/images/hero/programs/phd-admission.jpg",
-    "shortDescription": "Comprehensive doctoral research guidance spanning thesis hypothesis formulation, faculty alignment, and peer-reviewed journal publications.",
-    "format": "Research Mentorship",
-    "duration": "3 – 5 Years",
-    "eligibility": "Master’s degree in relevant discipline with minimum 55% aggregate marks"
+    "shortDescription": "Explore doctoral opportunities aligned with your academic background, research interests and professional aspirations through structured advisory and admission coordination.",
+    "format": "Personalised admission & research guidance",
+    "duration": "As prescribed by the awarding university",
+    "eligibility": "Generally a relevant postgraduate qualification, subject to university criteria"
   },
   {
     "title": "DBA Program",
@@ -885,10 +885,10 @@ export const DOCTORATE_TRACKS_META = [
     "badge": "EXECUTIVE",
     "category": "Doctorate",
     "image": "/assets/images/hero/programs/dba-program.jpg",
-    "shortDescription": "Applied Doctor of Business Administration track designed for senior executives addressing complex organizational and corporate challenges.",
-    "format": "Executive Research Track",
-    "duration": "3 Years",
-    "eligibility": "Master’s degree / MBA with minimum 5 years of senior corporate or managerial experience"
+    "shortDescription": "A doctoral pathway for experienced professionals seeking to advance their expertise through strategic leadership, applied business research and evidence-based decision-making.",
+    "format": "Research-led",
+    "duration": "Subject to selected university",
+    "eligibility": "A relevant master’s degree or equivalent qualification, professional or managerial experience where required, and a viable research interest"
   }
 ];
 

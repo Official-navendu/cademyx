@@ -32,7 +32,7 @@ export const AboutHero: React.FC = () => {
 
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="mt-4 sm:mt-5 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
         >
@@ -128,7 +128,8 @@ export const AboutHero: React.FC = () => {
                     alt="CademyX Academic Steering Group and University Seminar Mentorship"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    fetchPriority="high"
+                    sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 448px, 460px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-104"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#101F70]/75 via-transparent to-transparent pointer-events-none" />

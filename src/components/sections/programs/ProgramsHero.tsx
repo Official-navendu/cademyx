@@ -55,7 +55,7 @@ export const ProgramsHero: React.FC<ProgramsHeroProps> = ({
 
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="mt-4 sm:mt-5 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
         >

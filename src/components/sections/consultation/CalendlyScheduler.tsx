@@ -20,6 +20,7 @@ export const CalendlyScheduler: React.FC<CalendlySchedulerProps> = ({
   className = '',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const scriptLoadedRef = useRef(false);
   const [scriptLoaded, setScriptLoaded] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [isInitializing, setIsInitializing] = useState(true);
@@ -45,6 +46,7 @@ export const CalendlyScheduler: React.FC<CalendlySchedulerProps> = ({
           url: cleanUrl,
           parentElement: containerRef.current,
         });
+        scriptLoadedRef.current = true;
         setScriptLoaded(true);
         setIsInitializing(false);
         setLoadError(false);
@@ -63,18 +65,19 @@ export const CalendlyScheduler: React.FC<CalendlySchedulerProps> = ({
     const win = window as unknown as { Calendly?: { initInlineWidget: (opts: { url: string; parentElement: HTMLElement | null }) => void } };
     if (win.Calendly && containerRef.current) {
       initCalendlyWidget();
+      return;
     }
 
     // Safety timeout: If third-party script is blocked by an adblocker
     // after 7 seconds, display the direct booking fallback without leaving user stranded.
     const timeoutTimer = setTimeout(() => {
-      if (!scriptLoaded && isInitializing) {
-        // Check if an iframe was mounted inside the container
+      if (!scriptLoadedRef.current) {
         const hasIframe = containerRef.current?.querySelector('iframe');
         if (!hasIframe) {
           setLoadError(true);
           setIsInitializing(false);
         } else {
+          scriptLoadedRef.current = true;
           setScriptLoaded(true);
           setIsInitializing(false);
         }
@@ -82,7 +85,7 @@ export const CalendlyScheduler: React.FC<CalendlySchedulerProps> = ({
     }, 7000);
 
     return () => clearTimeout(timeoutTimer);
-  }, [isMounted, initCalendlyWidget, scriptLoaded, isInitializing]);
+  }, [isMounted, initCalendlyWidget]);
 
   return (
     <div className={`space-y-4 ${className}`}>
@@ -90,7 +93,11 @@ export const CalendlyScheduler: React.FC<CalendlySchedulerProps> = ({
       <link rel="preconnect" href="https://assets.calendly.com" crossOrigin="anonymous" />
       <link rel="preconnect" href="https://calendly.com" crossOrigin="anonymous" />
       <link rel="dns-prefetch" href="https://assets.calendly.com" />
-      <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
+      <link
+        rel="stylesheet"
+        href="https://assets.calendly.com/assets/external/widget.css"
+        precedence="default"
+      />
 
       {/* Official Calendly script with afterInteractive strategy for fast initial load */}
       <Script
