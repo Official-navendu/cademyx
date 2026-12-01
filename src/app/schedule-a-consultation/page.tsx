@@ -83,7 +83,7 @@ const consultationFAQ: FAQItem[] = [
 
 export default function ScheduleAConsultationPage() {
   return (
-    <main className="min-h-screen bg-[#FFFFFF]">
+    <div className="min-h-screen bg-[#FFFFFF]">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-[#101F70] text-white pt-12 pb-20 sm:pt-16 sm:pb-24 border-b border-[#DCE3FF]/20 bg-grain">
         {/* Glow auroras */}
@@ -262,6 +262,6 @@ export default function ScheduleAConsultationPage() {
           </div>
         </Container>
       </section>
-    </main>
+    </div>
   );
 }

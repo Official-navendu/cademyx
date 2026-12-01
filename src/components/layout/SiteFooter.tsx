@@ -95,8 +95,8 @@ export const SiteFooter: React.FC = () => {
                 alt="CademyX — Academic Guidance & Advisory"
                 width={180}
                 height={52}
+                sizes="180px"
                 className="h-8 sm:h-9 w-auto object-contain"
-                priority
               />
             </Link>
 
@@ -212,7 +212,7 @@ export const SiteFooter: React.FC = () => {
                   <li>
                     <Link
                       href="/"
-                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                     >
                       Home
                     </Link>
@@ -220,7 +220,7 @@ export const SiteFooter: React.FC = () => {
                   <li>
                     <Link
                       href="/about"
-                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                     >
                       About
                     </Link>
@@ -228,7 +228,7 @@ export const SiteFooter: React.FC = () => {
                   <li>
                     <Link
                       href="/blog"
-                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                     >
                       Blog
                     </Link>
@@ -236,7 +236,7 @@ export const SiteFooter: React.FC = () => {
                   <li>
                     <Link
                       href="/programs"
-                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                     >
                       Programs
                     </Link>
@@ -244,7 +244,7 @@ export const SiteFooter: React.FC = () => {
                   <li>
                     <Link
                       href="/contact"
-                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                      className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                     >
                       Contact
                     </Link>
@@ -296,7 +296,7 @@ export const SiteFooter: React.FC = () => {
                       <li key={program.href}>
                         <Link
                           href={program.href}
-                          className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5 leading-snug"
+                          className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                         >
                           {program.title}
                         </Link>
@@ -310,7 +310,7 @@ export const SiteFooter: React.FC = () => {
                       <li key={program.href}>
                         <Link
                           href={program.href}
-                          className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5 leading-snug"
+                          className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                         >
                           {program.title}
                         </Link>
@@ -363,7 +363,7 @@ export const SiteFooter: React.FC = () => {
                     <li>
                       <Link
                         href="/privacy-policy"
-                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                       >
                         Privacy Policy
                       </Link>
@@ -371,7 +371,7 @@ export const SiteFooter: React.FC = () => {
                     <li>
                       <Link
                         href="/cookie-policy"
-                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                       >
                         Cookie Policy
                       </Link>
@@ -379,7 +379,7 @@ export const SiteFooter: React.FC = () => {
                     <li>
                       <Link
                         href="/terms-and-conditions"
-                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                       >
                         Terms &amp; Conditions
                       </Link>
@@ -387,7 +387,7 @@ export const SiteFooter: React.FC = () => {
                     <li>
                       <Link
                         href="/cookie-preferences"
-                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-0.5"
+                        className="text-[#DCE3FF]/80 hover:text-white transition-colors inline-block py-1 leading-4"
                       >
                         Cookie Preferences
                       </Link>

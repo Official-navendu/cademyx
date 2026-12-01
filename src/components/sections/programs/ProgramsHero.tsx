@@ -195,7 +195,8 @@ export const ProgramsHero: React.FC<ProgramsHeroProps> = ({
                     alt="CademyX Contemporary Academic Library and University Program Discovery"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    fetchPriority="high"
+                    sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 448px, 460px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   {/* Dark Navy Gradient Overlay at Bottom */}

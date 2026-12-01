@@ -487,13 +487,13 @@ export const GuidanceApproach: React.FC = () => {
                     </span>
                   </div>
 
-                  <h4
+                  <h3
                     className={`text-xs sm:text-sm font-bold leading-tight ${
                       isActive ? 'text-white' : 'text-[#101F70]'
                     }`}
                   >
                     {service.title}
-                  </h4>
+                  </h3>
                 </button>
               );
             })}
@@ -583,9 +583,9 @@ export const GuidanceApproach: React.FC = () => {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="text-lg sm:text-xl font-bold text-white">
+              <h3 className="text-lg sm:text-xl font-bold text-white">
                 Begin with an Objective Diagnostic Review
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-[#DCE3FF]/80 mt-0.5">
                 Every advisory engagement is student-centered and calibrated to your authentic academic goals.
               </p>

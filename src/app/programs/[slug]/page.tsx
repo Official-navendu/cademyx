@@ -82,7 +82,7 @@ export async function generateMetadata({
 
 function ProgramDetailLoadingSkeleton() {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-[200vh] bg-white" aria-hidden="true">
       {/* Hero Shell Skeleton */}
       <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 bg-gradient-to-b from-[#101F70] via-[#101F70] to-[#0A1445] text-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -120,7 +120,7 @@ function ProgramDetailLoadingSkeleton() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 

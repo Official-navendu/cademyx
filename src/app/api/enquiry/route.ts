@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { sendAdminNotificationEmail } from '@/lib/resend';
+import { sendAdminNotificationEmail, sendVisitorConfirmationEmail } from '@/lib/resend';
 
 interface EnquiryRequestBody {
   fullName?: string;
@@ -139,9 +139,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 5. Send Admin Notification Email via Resend
-    // NOTE: Strictly sends to admin (cademyxedu@gmail.com).
-    // NO visitor auto-reply or confirmation email is dispatched.
+    // 5. Send Admin Notification Email via Resend (cademyxedu@gmail.com)
     const result = await sendAdminNotificationEmail({
       fullName,
       email,
@@ -155,7 +153,7 @@ export async function POST(request: NextRequest) {
       ipAddress: clientIp,
     });
 
-    // 6. Enforce Real Success: Never report success if delivery fails
+    // 6. Enforce Real Success: Never report success if admin delivery fails
     if (!result.success) {
       return NextResponse.json(
         {
@@ -166,6 +164,26 @@ export async function POST(request: NextRequest) {
         },
         { status: 502 }
       );
+    }
+
+    // 7. Send Automatic Visitor Confirmation Email (Best-Effort / Non-Blocking Lead Preservation)
+    // If the auto-reply fails for any reason, log it on the server without failing the enquiry.
+    try {
+      const autoReplyResult = await sendVisitorConfirmationEmail({
+        fullName,
+        email,
+        program,
+        category,
+      });
+
+      if (!autoReplyResult.success && !autoReplyResult.skipped) {
+        console.warn(
+          '[CademyX Auto-Reply Warning]: Admin email delivered, but visitor confirmation failed:',
+          autoReplyResult.error
+        );
+      }
+    } catch (autoReplyErr: unknown) {
+      console.warn('[CademyX Auto-Reply Exception]:', autoReplyErr);
     }
 
     return NextResponse.json({

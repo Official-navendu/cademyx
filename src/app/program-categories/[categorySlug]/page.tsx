@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function CategoryLoadingSkeleton() {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-[200vh] bg-white" aria-hidden="true">
       <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 bg-gradient-to-b from-[#101F70] via-[#101F70] to-[#0A1445] text-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-pulse">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -68,7 +68,7 @@ function CategoryLoadingSkeleton() {
           <div className="h-40 bg-white rounded-2xl border border-[#DCE3FF]" />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -86,7 +86,7 @@ async function ProgramCategoryDetailContent({ params }: PageProps) {
   );
 
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       {/* 1. Category Hero */}
       <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 bg-gradient-to-b from-[#101F70] via-[#101F70] to-[#0A1445] text-white overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#182A9A]/30 via-transparent to-transparent pointer-events-none" />
@@ -383,7 +383,7 @@ async function ProgramCategoryDetailContent({ params }: PageProps) {
           </div>
         </Container>
       </section>
-    </main>
+    </div>
   );
 }
 

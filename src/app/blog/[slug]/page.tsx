@@ -90,7 +90,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cademyx.org';
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://cademyx.com').replace(/\/+$/, '');
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
 
   return (
