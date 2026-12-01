@@ -86,7 +86,7 @@ export default function RootLayout({
       '@type': 'ContactPoint',
       contactType: 'Admissions & Academic Advisory',
       email: CONTACT_INFO.primaryEmail,
-      telephone: '+91-7394109444',
+      telephone: '+91-7294109444',
       availableLanguage: ['English', 'Hindi'],
     },
     sameAs: [

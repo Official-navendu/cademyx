@@ -428,7 +428,7 @@ export async function sendVisitorConfirmationEmail(
         CademyX &bull; We Setup the Academic Matrix of Your True Aim.
       </div>
       <div>
-        Office No. B11, A-1, A Block, Sector 59, Noida, Uttar Pradesh 201309, India &bull; +91 7394109444
+        Office No. B11, A-1, A Block, Sector 59, Noida, Uttar Pradesh 201309, India &bull; +91 7294109444
       </div>
     </div>
   </div>
