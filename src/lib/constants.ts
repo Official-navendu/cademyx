@@ -23,7 +23,7 @@ export const BRAND = {
   assets: {
     logo: '/assets/logo.png',
     logoWhite: '/assets/logo-white.png',
-    monogram: '/assets/favicon.png',
+    monogram: '/assets/brand/cademyx-monogram.png',
     favicon: '/assets/favicon.png',
     ogImage: '/assets/og.png',
   },

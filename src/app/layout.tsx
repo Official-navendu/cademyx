@@ -61,10 +61,14 @@ export const metadata: Metadata = {
     description: BRAND.description,
     images: [`${siteUrl}/assets/og.png`],
   },
-  // Google Search Console ownership verification (renders <meta name="google-site-verification">).
-  // GOOGLE_SITE_VERIFICATION can override it per environment.
+  // Search engine ownership verification.
+  // google: <meta name="google-site-verification">; GOOGLE_SITE_VERIFICATION can override it.
+  // msvalidate.01: Bing Webmaster Tools, rendered only when BING_SITE_VERIFICATION is set.
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || 'kiaRvq1fRqokrGAuOcAT5b4HISPPWMt9JEgDOTz5g6s',
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } }
+      : {}),
   },
 };
 

@@ -6,12 +6,15 @@ import { ContactFAQ } from '@/components/sections/contact/ContactFAQ';
 import { Container } from '@/components/ui/Container';
 import { LoadingState } from '@/components/ui/LoadingState';
 import { constructMetadata } from '@/lib/metadata';
-import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd, jsonLdString } from '@/lib/schema';
+
+const PAGE_TITLE = 'Contact CademyX: Academic Advisory & Support';
+const PAGE_DESCRIPTION =
+  'Connect with CademyX educational mentors. Schedule a diagnostic consultation to discuss university admissions, research tracks, or academic planning.';
 
 export const metadata = constructMetadata({
-  title: 'Contact CademyX: Academic Advisory & Support',
-  description:
-    'Connect with CademyX educational mentors. Schedule a diagnostic consultation to discuss university admissions, research tracks, or academic planning.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   image: '/assets/images/hero/contact-hero.jpg',
   imageAlt: 'CademyX Modern Academic Consultation Lounge',
   keywords: [
@@ -29,8 +32,19 @@ export default function ContactPage() {
     { name: 'Contact', path: '/contact' },
   ]);
 
+  const webPageJsonLd = buildWebPageJsonLd({
+    type: 'ContactPage',
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: '/contact',
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}

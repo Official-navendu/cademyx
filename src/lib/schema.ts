@@ -109,6 +109,31 @@ export function buildProgramServiceJsonLd(program: {
   };
 }
 
+/**
+ * Typed WebPage entity (e.g. AboutPage, ContactPage) tied to the site-wide
+ * WebSite and Organization nodes, so search engines connect the page to the brand.
+ */
+export function buildWebPageJsonLd(page: {
+  type: 'WebPage' | 'AboutPage' | 'ContactPage';
+  name: string;
+  description: string;
+  path: string;
+}) {
+  const siteUrl = getSiteUrl();
+  const url = absoluteUrl(page.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': page.type,
+    '@id': `${url}#webpage`,
+    url,
+    name: page.name,
+    description: page.description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#organization` },
+  };
+}
+
 /** Serialises JSON-LD safely for inline <script> injection. */
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
