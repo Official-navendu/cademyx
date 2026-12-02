@@ -7,16 +7,17 @@ import { Container } from '@/components/ui/Container';
 import { constructMetadata } from '@/lib/metadata';
 
 const baseMetadata = constructMetadata({
-  title: 'Terms & Conditions | CademyX',
+  title: 'Terms & Conditions for CademyX Academic Guidance Services',
   description:
-    'Read the CademyX Terms & Conditions governing website access, academic guidance services, payments, refunds, institutional independence, and user responsibilities.',
+    'Read the CademyX Terms & Conditions governing website access, academic guidance services, payments, refunds, institutional independence, and user duties.',
+  keywords: ['CademyX terms and conditions', 'academic guidance terms', 'refund policy', 'service terms'],
   canonical: '/terms-and-conditions',
 });
 
 export const metadata: Metadata = {
   ...baseMetadata,
   title: {
-    absolute: 'Terms & Conditions | CademyX',
+    absolute: 'Terms & Conditions for CademyX Academic Guidance Services',
   },
 };
 
@@ -40,7 +41,7 @@ export default function TermsAndConditionsPage() {
           <div className="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none">
             <Image
               src="/assets/images/hero/legal-hero.jpg"
-              alt="CademyX Governance & Terms of Service"
+              alt=""
               fill
               priority
               className="object-cover object-center"

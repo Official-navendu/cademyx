@@ -19,11 +19,20 @@ import { CalendlyScheduler } from '@/components/sections/consultation/CalendlySc
 import { Accordion } from '@/components/ui/Accordion';
 import { FAQItem } from '@/types/common';
 import { constructMetadata } from '@/lib/metadata';
+import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Schedule a Consultation — 1-on-1 Academic Advisory',
+  title: 'Schedule a 1-on-1 Academic Consultation | CademyX',
   description:
-    'Book a dedicated 1-on-1 academic consultation with CademyX advisors via our live Calendly portal. Get personalized degree selection, profile audits, and admission roadmaps.',
+    'Book a 1-on-1 academic consultation with CademyX advisors via Calendly for degree selection, profile evaluation, and structured admission planning.',
+  image: '/assets/images/hero/consultation-hero.jpg',
+  imageAlt: 'CademyX 1-on-1 Academic Consultation Session',
+  keywords: [
+    'schedule academic consultation',
+    '1-on-1 educational mentoring',
+    'Calendly academic advisory',
+    'admission roadmapping',
+  ],
   canonical: '/schedule-a-consultation',
 });
 
@@ -82,8 +91,17 @@ const consultationFAQ: FAQItem[] = [
 ];
 
 export default function ScheduleAConsultationPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Schedule a Consultation', path: '/schedule-a-consultation' },
+  ]);
+
   return (
     <div className="min-h-screen bg-[#FFFFFF]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-[#101F70] text-white pt-12 pb-20 sm:pt-16 sm:pb-24 border-b border-[#DCE3FF]/20 bg-grain">
         {/* Glow auroras */}

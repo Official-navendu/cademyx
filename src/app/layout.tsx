@@ -8,7 +8,9 @@ import { ScrollToTop } from '@/components/common/ScrollToTop';
 import { GeneralEnquiryPopup } from '@/components/common/GeneralEnquiryPopup';
 import { CookieConsentBanner } from '@/components/cookies/CookieConsentBanner';
 import { MotionProvider } from '@/components/providers/MotionProvider';
-import { BRAND, CONTACT_INFO } from '@/lib/constants';
+import { BRAND } from '@/lib/constants';
+import { getSiteUrl } from '@/lib/metadata';
+import { buildOrganizationJsonLd, jsonLdString } from '@/lib/schema';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -23,7 +25,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://cademyx.com').replace(/\/+$/, '');
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,13 +44,13 @@ export const metadata: Metadata = {
     description: BRAND.description,
     url: siteUrl,
     siteName: BRAND.name,
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
     images: [
       {
         url: `${siteUrl}/assets/og.png`,
-        width: 1200,
-        height: 630,
+        width: 1672,
+        height: 941,
         alt: `${BRAND.name} — ${BRAND.tagline}`,
       },
     ],
@@ -59,6 +61,9 @@ export const metadata: Metadata = {
     description: BRAND.description,
     images: [`${siteUrl}/assets/og.png`],
   },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({
@@ -66,43 +71,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const orgJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
-    name: 'CademyX',
-    legalName: 'CademyX.',
-    url: siteUrl,
-    logo: `${siteUrl}/assets/logo.png`,
-    description: BRAND.description,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: CONTACT_INFO.office,
-      addressLocality: CONTACT_INFO.city,
-      addressRegion: CONTACT_INFO.state,
-      postalCode: CONTACT_INFO.postalCode,
-      addressCountry: 'IN',
-    },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'Admissions & Academic Advisory',
-      email: CONTACT_INFO.primaryEmail,
-      telephone: '+91-7294109444',
-      availableLanguage: ['English', 'Hindi'],
-    },
-    sameAs: [
-      CONTACT_INFO.social.facebook,
-      CONTACT_INFO.social.instagram,
-      CONTACT_INFO.social.linkedin,
-      CONTACT_INFO.social.twitter,
-    ],
-  };
+  const orgJsonLd = buildOrganizationJsonLd();
 
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} font-sans scroll-smooth`}>
+    <html lang="en-IN" className={`${plusJakartaSans.variable} font-sans scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(orgJsonLd) }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-[#26345C] antialiased selection:bg-[#182A9A]/15 selection:text-[#182A9A]">

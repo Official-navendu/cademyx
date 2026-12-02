@@ -8,9 +8,10 @@ import { CookiePreferencesButton } from '@/components/cookies/CookiePreferencesB
 import { CONTACT_INFO } from '@/lib/constants';
 
 export const metadata = constructMetadata({
-  title: 'Cookie Policy — CademyX Academic Guidance',
+  title: 'Cookie Policy — How CademyX Uses Cookies & Your Choices',
   description:
     'Learn how CademyX uses essential and optional cookies, inspect our complete cookie inventory table, and manage your cookie consent preferences.',
+  keywords: ['CademyX cookie policy', 'cookie consent', 'cookie preferences', 'website cookies'],
   canonical: '/cookie-policy',
 });
 
@@ -36,7 +37,7 @@ export default function CookiePolicyPage() {
           <div className="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none">
             <Image
               src="/assets/images/hero/legal-hero.jpg"
-              alt="CademyX Digital Privacy & Cookie Governance"
+              alt=""
               fill
               priority
               className="object-cover object-center"

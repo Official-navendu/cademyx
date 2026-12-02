@@ -15,7 +15,8 @@ import {
 import { Container } from '@/components/ui/Container';
 import { programs } from '@/data/programs';
 import { CATEGORIES_DETAIL_DATA, CATEGORY_SLUGS } from '@/data/categories';
-import { constructMetadata } from '@/lib/metadata';
+import { constructMetadata, getCategorySeo } from '@/lib/metadata';
+import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export function generateStaticParams() {
   return CATEGORY_SLUGS.map((slug) => ({
@@ -37,9 +38,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     notFound();
   }
 
+  const { title, description } = getCategorySeo(data);
+
   return constructMetadata({
-    title: `${data.name} — Curriculum, Eligibility & Degrees | CademyX`,
-    description: data.overview.slice(0, 155),
+    title,
+    description,
+    image: data.image,
+    imageAlt: `${data.name} programs — CademyX academic guidance`,
+    keywords: [
+      `${data.name} programs`,
+      `${data.name} courses`,
+      `${data.name} admission guidance`,
+      ...data.popularCourses.slice(0, 3).map((c) => c.title),
+      'CademyX',
+    ],
     canonical: `/program-categories/${data.slug}`,
   });
 }
@@ -85,8 +97,18 @@ async function ProgramCategoryDetailContent({ params }: PageProps) {
     (p) => p.categorySlug === categorySlug || p.category === data.name
   );
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Programs', path: '/programs' },
+    { name: data.name, path: `/program-categories/${data.slug}` },
+  ]);
+
   return (
     <div className="min-h-screen bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
+      />
       {/* 1. Category Hero */}
       <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-20 bg-gradient-to-b from-[#101F70] via-[#101F70] to-[#0A1445] text-white overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#182A9A]/30 via-transparent to-transparent pointer-events-none" />

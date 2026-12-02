@@ -12,6 +12,12 @@ export interface BlogTableOfContentsItem {
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Optional search-optimised title (≤60 chars incl. brand); falls back to `title`. */
+  seoTitle?: string;
+  /** Optional meta description (≤160 chars); falls back to `excerpt`. */
+  seoDescription?: string;
+  /** Optional target keywords for the article. */
+  keywords?: string[];
   category: string;
   excerpt: string;
   publishedAt: string;

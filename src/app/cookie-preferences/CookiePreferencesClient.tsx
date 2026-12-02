@@ -168,9 +168,9 @@ export function CookiePreferencesClient() {
                   <span className="p-2 rounded-lg bg-[#101F70]/10 text-[#101F70]">
                     <Lock className="w-4 h-4" />
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#101F70]">
+                  <h2 className="text-base sm:text-lg font-bold text-[#101F70]">
                     Strictly Necessary Cookies
-                  </h3>
+                  </h2>
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#101F70] text-white">
                     Always Active
                   </span>
@@ -208,9 +208,9 @@ export function CookiePreferencesClient() {
                   <span className="p-2 rounded-lg bg-[#182A9A]/10 text-[#182A9A]">
                     <CheckCircle2 className="w-4 h-4" />
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#101F70]">
+                  <h2 className="text-base sm:text-lg font-bold text-[#101F70]">
                     Functional Cookies
-                  </h3>
+                  </h2>
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${categories.functional ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>
                     {categories.functional ? 'Enabled' : 'Disabled'}
                   </span>
@@ -256,9 +256,9 @@ export function CookiePreferencesClient() {
                   <span className="p-2 rounded-lg bg-[#182A9A]/10 text-[#182A9A]">
                     <Info className="w-4 h-4" />
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#101F70]">
+                  <h2 className="text-base sm:text-lg font-bold text-[#101F70]">
                     Performance &amp; Analytics Cookies
-                  </h3>
+                  </h2>
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${categories.analytics ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>
                     {categories.analytics ? 'Enabled' : 'Disabled'}
                   </span>
@@ -304,9 +304,9 @@ export function CookiePreferencesClient() {
                   <span className="p-2 rounded-lg bg-[#182A9A]/10 text-[#182A9A]">
                     <Sliders className="w-4 h-4" />
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#101F70]">
+                  <h2 className="text-base sm:text-lg font-bold text-[#101F70]">
                     Marketing &amp; Outreach Cookies
-                  </h3>
+                  </h2>
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${categories.marketing ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>
                     {categories.marketing ? 'Enabled' : 'Disabled'}
                   </span>

@@ -16,7 +16,8 @@ import { Container } from '@/components/ui/Container';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { getAllBlogPosts, getBlogPostBySlug } from '@/data/blog';
 import { SocialShare } from '@/components/sections/blog/SocialShare';
-import { constructMetadata } from '@/lib/metadata';
+import { constructMetadata, getSiteUrl, truncateSeoText } from '@/lib/metadata';
+import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -41,11 +42,17 @@ export async function generateMetadata({
     notFound();
   }
 
+  const parsedDate = Date.parse(post.publishedAt);
+
   return constructMetadata({
-    title: `${post.title} | CademyX Journal`,
-    description: post.excerpt,
+    title: post.seoTitle ?? `${truncateSeoText(post.title, 50).replace(/…$/, '')} | CademyX`,
+    description: post.seoDescription ?? truncateSeoText(post.excerpt, 158),
+    image: post.coverImage,
+    imageAlt: post.title,
+    keywords: [...(post.keywords ?? []), post.category, 'CademyX'],
     canonical: `/blog/${post.slug}`,
     type: 'article',
+    ...(Number.isNaN(parsedDate) ? {} : { publishedTime: new Date(parsedDate).toISOString() }),
   });
 }
 
@@ -90,11 +97,45 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://cademyx.com').replace(/\/+$/, '');
+  const siteUrl = getSiteUrl();
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
+  const parsedDate = Date.parse(post.publishedAt);
+  const isoDate = Number.isNaN(parsedDate) ? undefined : new Date(parsedDate).toISOString();
+
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    image: `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`,
+    ...(isoDate ? { datePublished: isoDate, dateModified: isoDate } : {}),
+    author: {
+      '@type': 'Organization',
+      name: post.author.name,
+      url: siteUrl,
+    },
+    publisher: {
+      '@id': `${siteUrl}/#organization`,
+    },
+    mainEntityOfPage: articleUrl,
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    { name: post.title, path: `/blog/${post.slug}` },
+  ]);
 
   return (
     <article className="bg-white min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
+      />
       {/* Article Header & Ambient Hero */}
       <section className="relative overflow-hidden bg-[#101F70] py-10 sm:py-14 lg:py-16 text-white border-b border-[#DCE3FF]/20 bg-grain">
         {/* Ambient Glow */}
@@ -254,9 +295,9 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
               <div className="pt-8 border-t border-[#DCE3FF] space-y-6">
                 <div className="p-6 rounded-2xl bg-[#F3F5FF] border border-[#DCE3FF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div>
-                    <h4 className="text-sm font-extrabold text-[#101F70]">
+                    <h3 className="text-sm font-extrabold text-[#101F70]">
                       Looking for Individual Academic Guidance?
-                    </h4>
+                    </h3>
                     <p className="text-xs text-[#6573A8] mt-1 max-w-md">
                       Connect with a senior CademyX advisor to evaluate your scholastic profile and map out your next milestone.
                     </p>
