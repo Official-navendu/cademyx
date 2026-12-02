@@ -14,7 +14,7 @@ import { constructMetadata } from '@/lib/metadata';
 import { buildWebSiteJsonLd, jsonLdString } from '@/lib/schema';
 
 export const metadata = constructMetadata({
-  title: 'CademyX — Academic Guidance & Program Advisory',
+  title: 'CademyX: Academic Guidance & Program Advisory',
   description:
     'Discover the right academic programs, evaluate university pathways, and move forward with confidence through CademyX personalized educational guidance.',
   keywords: [

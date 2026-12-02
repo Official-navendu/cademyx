@@ -7,7 +7,7 @@ import { Container } from '@/components/ui/Container';
 import { constructMetadata } from '@/lib/metadata';
 
 const baseMetadata = constructMetadata({
-  title: 'Privacy Policy — How CademyX Protects Your Data',
+  title: 'Privacy Policy: How CademyX Protects Your Data',
   description:
     'Read the CademyX Privacy Policy explaining how we collect, use, store, and protect your personal information under applicable Indian data protection laws.',
   keywords: ['CademyX privacy policy', 'data protection', 'personal information', 'academic privacy'],
@@ -17,7 +17,7 @@ const baseMetadata = constructMetadata({
 export const metadata: Metadata = {
   ...baseMetadata,
   title: {
-    absolute: 'Privacy Policy — How CademyX Protects Your Data',
+    absolute: 'Privacy Policy: How CademyX Protects Your Data',
   },
 };
 

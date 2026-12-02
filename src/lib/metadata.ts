@@ -148,7 +148,7 @@ export function constructMetadata({
     ? title.includes(BRAND.name)
       ? title
       : `${title} | ${BRAND.name}`
-    : `${BRAND.name} — ${BRAND.tagline}`;
+    : `${BRAND.name}: ${BRAND.tagline}`;
 
   const canonicalUrl = canonical ? absoluteUrl(canonical) : undefined;
 

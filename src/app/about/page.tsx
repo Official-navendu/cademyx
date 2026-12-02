@@ -9,7 +9,7 @@ import { constructMetadata } from '@/lib/metadata';
 import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const metadata = constructMetadata({
-  title: 'About CademyX — Academic Mission & Advisory Values',
+  title: 'About CademyX: Academic Mission & Advisory Values',
   description:
     'Learn about CademyX’s educational philosophy, commitment to scholarly integrity, and personalized academic advisory methodology for students and professionals.',
   image: '/assets/images/hero/about-hero.jpg',

@@ -8,7 +8,7 @@ import { CookiePreferencesButton } from '@/components/cookies/CookiePreferencesB
 import { CONTACT_INFO } from '@/lib/constants';
 
 export const metadata = constructMetadata({
-  title: 'Cookie Policy — How CademyX Uses Cookies & Your Choices',
+  title: 'Cookie Policy: How CademyX Uses Cookies & Your Choices',
   description:
     'Learn how CademyX uses essential and optional cookies, inspect our complete cookie inventory table, and manage your cookie consent preferences.',
   keywords: ['CademyX cookie policy', 'cookie consent', 'cookie preferences', 'website cookies'],
