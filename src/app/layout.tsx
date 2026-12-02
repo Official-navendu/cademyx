@@ -61,9 +61,11 @@ export const metadata: Metadata = {
     description: BRAND.description,
     images: [`${siteUrl}/assets/og.png`],
   },
-  ...(process.env.GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
-    : {}),
+  // Google Search Console ownership verification (renders <meta name="google-site-verification">).
+  // GOOGLE_SITE_VERIFICATION can override it per environment.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || 'kiaRvq1fRqokrGAuOcAT5b4HISPPWMt9JEgDOTz5g6s',
+  },
 };
 
 export default function RootLayout({
