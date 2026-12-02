@@ -44,6 +44,8 @@ export const CONTACT_INFO = {
   phoneRaw: '7294109444',
   phoneTel: '+917294109444',
   phoneDisplay: '+91 7294109444',
+  whatsappRaw: '917294109444',
+  whatsappDisplay: '+91 7294109444',
   address: 'Office No. B11, A-1, A Block, Sector 59, Noida, Uttar Pradesh 201309, India',
   office: 'Office No. B11, A-1, A Block, Sector 59',
   city: 'Noida',
@@ -54,8 +56,8 @@ export const CONTACT_INFO = {
   responseTime: 'Inquiries are reviewed by academic mentors within 1 business day.',
   social: {
     instagram: 'https://www.instagram.com/cademyx_?jplx=M2R6d3d5a3F5Z2lt',
-    facebook: 'https://facebook.com',
+    facebook: 'https://www.facebook.com/people/Cademyx/61597054950823/',
     linkedin: 'https://www.linkedin.com/company/cademy-x/',
-    twitter: 'https://x.com',
+    twitter: 'https://x.com/CademyX',
   },
 } as const;

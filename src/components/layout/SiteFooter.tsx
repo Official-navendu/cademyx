@@ -117,10 +117,10 @@ export const SiteFooter: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 {/* Facebook */}
                 <a
-                  href="https://facebook.com"
+                  href={CONTACT_INFO.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Visit Facebook (CademyX updates)"
+                  aria-label="Visit Facebook (CademyX official page)"
                   title="Facebook: CademyX"
                   className="w-9 h-9 rounded-xl bg-[#1877F2] text-white flex items-center justify-center hover:opacity-90 hover:scale-105 transition-all shadow-xs"
                 >
@@ -159,11 +159,11 @@ export const SiteFooter: React.FC = () => {
 
                 {/* X / Twitter */}
                 <a
-                  href="https://x.com"
+                  href={CONTACT_INFO.social.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Visit X (CademyX announcements)"
-                  title="X: CademyX"
+                  aria-label="Visit X (CademyX official profile)"
+                  title="X: @CademyX"
                   className="w-9 h-9 rounded-xl bg-black text-white flex items-center justify-center hover:opacity-90 hover:scale-105 transition-all shadow-xs border border-white/10"
                 >
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">

@@ -90,10 +90,10 @@ export default function RootLayout({
       availableLanguage: ['English', 'Hindi'],
     },
     sameAs: [
-      'https://facebook.com',
+      CONTACT_INFO.social.facebook,
       CONTACT_INFO.social.instagram,
       CONTACT_INFO.social.linkedin,
-      'https://x.com',
+      CONTACT_INFO.social.twitter,
     ],
   };
 
