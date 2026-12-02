@@ -11,17 +11,32 @@ import { LearningJourney } from '@/components/sections/home/LearningJourney';
 import { Testimonials } from '@/components/sections/home/Testimonials';
 import { HomeFAQ } from '@/components/sections/home/HomeFAQ';
 import { constructMetadata } from '@/lib/metadata';
+import { buildWebSiteJsonLd, jsonLdString } from '@/lib/schema';
 
 export const metadata = constructMetadata({
-  title: 'CademyX — Academic Guidance & Excellence',
+  title: 'CademyX — Academic Guidance & Program Advisory',
   description:
-    'Discover the right learning opportunities, gain clarity in your academic journey, and take your next step with confidence with CademyX educational advisory.',
+    'Discover the right academic programs, evaluate university pathways, and move forward with confidence through CademyX personalized educational guidance.',
+  keywords: [
+    'academic guidance',
+    'CademyX',
+    'educational advisory',
+    'university admissions support',
+    'PhD admission guidance',
+    'DBA program advisory',
+  ],
   canonical: '/',
 });
 
 export default function HomePage() {
+  const websiteJsonLd = buildWebSiteJsonLd();
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(websiteJsonLd) }}
+      />
       {/* 3. Hero section with academic value proposition and clear CTAs */}
       <HomeHero />
 

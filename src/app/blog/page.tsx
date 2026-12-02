@@ -6,20 +6,37 @@ import { Container } from '@/components/ui/Container';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { getAllBlogPosts } from '@/data/blog';
 import { constructMetadata } from '@/lib/metadata';
+import { buildBreadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const metadata = constructMetadata({
-  title: 'Academic Insights & Guidance Journal | CademyX Blog',
+  title: 'Academic Insights & Guidance Journal | CademyX',
   description:
     'Explore authoritative editorial perspectives on higher education trajectories, degree selection criteria, and strategic academic milestones.',
+  image: '/assets/images/hero/blog-hero.jpg',
+  imageAlt: 'CademyX Academic Insights and Editorial Journal',
+  keywords: [
+    'CademyX blog',
+    'academic guidance journal',
+    'higher education trends',
+    'degree selection insights',
+  ],
   canonical: '/blog',
 });
 
 export default function BlogListingPage() {
   const posts = getAllBlogPosts();
   const featuredPost = posts[0];
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+  ]);
 
   return (
     <div className="bg-white min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
+      />
       {/* Blog Hero Section */}
       <section className="relative overflow-hidden bg-[#101F70] py-12 sm:py-16 lg:py-20 text-white border-b border-[#DCE3FF]/20 bg-grain">
         {/* Ambient Glow */}
@@ -112,7 +129,7 @@ export default function BlogListingPage() {
               </h2>
             </div>
             <span className="text-xs font-semibold text-[#6573A8] hidden sm:inline">
-              1 Publication Available
+              {posts.length} {posts.length === 1 ? 'Publication' : 'Publications'} Available
             </span>
           </div>
 

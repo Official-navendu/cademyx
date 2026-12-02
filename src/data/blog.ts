@@ -8,6 +8,10 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'navigating-academic-pathways',
     title: 'Navigating Academic Pathways: How to Choose the Right Degree for Long-Term Intellectual and Career Growth',
+    seoTitle: 'How to Choose the Right Degree: Academic Pathways | CademyX',
+    seoDescription:
+      'Learn how to choose the right degree by weighing curriculum depth, faculty fit and multi-year milestones, not short-term trends. A practical guide by CademyX.',
+    keywords: ['how to choose the right degree', 'academic pathways', 'degree selection', 'career growth'],
     category: 'Academic Guidance',
     excerpt:
       'Choosing a degree path should never be driven by anxiety or speculative trends. Discover the core criteria for evaluating curriculum depth, institutional faculty fit, and multi-year milestone mapping.',

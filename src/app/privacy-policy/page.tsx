@@ -7,16 +7,17 @@ import { Container } from '@/components/ui/Container';
 import { constructMetadata } from '@/lib/metadata';
 
 const baseMetadata = constructMetadata({
-  title: 'Privacy Policy — CademyX',
+  title: 'Privacy Policy — How CademyX Protects Your Data',
   description:
-    'Read the CademyX Privacy Policy explaining how we collect, use, store, process, and protect your personal information in accordance with applicable data protection laws in India.',
+    'Read the CademyX Privacy Policy explaining how we collect, use, store, and protect your personal information under applicable Indian data protection laws.',
+  keywords: ['CademyX privacy policy', 'data protection', 'personal information', 'academic privacy'],
   canonical: '/privacy-policy',
 });
 
 export const metadata: Metadata = {
   ...baseMetadata,
   title: {
-    absolute: 'Privacy Policy — CademyX',
+    absolute: 'Privacy Policy — How CademyX Protects Your Data',
   },
 };
 
@@ -40,7 +41,7 @@ export default function PrivacyPolicyPage() {
           <div className="absolute inset-0 opacity-20 mix-blend-overlay pointer-events-none">
             <Image
               src="/assets/images/hero/legal-hero.jpg"
-              alt="CademyX Institutional Governance & Data Privacy"
+              alt=""
               fill
               priority
               className="object-cover object-center"

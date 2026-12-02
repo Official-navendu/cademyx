@@ -7,8 +7,13 @@ import { ProgramDetails } from '@/components/sections/programs/ProgramDetails';
 import { HonoraryDoctorateDetails } from '@/components/sections/programs/HonoraryDoctorateDetails';
 import { PhdAdmissionDetails } from '@/components/sections/programs/PhdAdmissionDetails';
 import { DbaProgramDetails } from '@/components/sections/programs/DbaProgramDetails';
-import { constructMetadata } from '@/lib/metadata';
-import { BRAND } from '@/lib/constants';
+import { constructMetadata, getProgramSeo } from '@/lib/metadata';
+import {
+  buildBreadcrumbJsonLd,
+  buildProgramServiceJsonLd,
+  jsonLdString,
+} from '@/lib/schema';
+import type { Program } from '@/types/program';
 
 interface ProgramDetailPageProps {
   params: Promise<{
@@ -39,44 +44,55 @@ export async function generateMetadata({
 
   if (slug === 'honorary-doctorate') {
     return constructMetadata({
-      title: 'Honorary Doctorate Recognition — CademyX',
+      title: 'Honorary Doctorate Recognition | CademyX',
       description:
-        'A distinguished recognition of achievement, leadership and lasting impact. CademyX provides structured professional profile assessment, nomination documentation and institutional coordination support.',
+        'A distinguished recognition of achievement, leadership and lasting impact. CademyX provides profile assessment, documentation and coordination support.',
+      image: program.image,
+      imageAlt: program.title,
+      keywords: ['Honorary Doctorate', 'Doctoris Honoris Causa', 'academic recognition', 'CademyX'],
       canonical: '/programs/honorary-doctorate',
-      type: 'article',
     });
   }
 
   if (slug === 'phd-admission-program') {
     return constructMetadata({
-      title: 'PhD Admission & Research Advisory — CademyX',
+      title: 'PhD Admission & Research Advisory | CademyX',
       description:
-        'Explore doctoral opportunities aligned with your academic background, research interests and professional aspirations. Cademyx provides structured guidance through university selection, research proposal preparation, application documentation and admission coordination.',
+        'Explore doctoral opportunities aligned with your research interests. CademyX provides university selection, proposal preparation and admission support.',
+      image: program.image,
+      imageAlt: program.title,
+      keywords: ['PhD admission program', 'PhD research advisory', 'doctoral guidance', 'CademyX'],
       canonical: '/programs/phd-admission-program',
-      type: 'article',
     });
   }
 
   if (slug === 'dba-program') {
     return constructMetadata({
-      title: 'Doctor of Business Administration (DBA) — CademyX',
+      title: 'Doctor of Business Administration (DBA) | CademyX',
       description:
-        'A doctoral pathway for experienced professionals seeking to advance their expertise through strategic leadership, applied business research and evidence-based decision-making.',
+        'A doctoral pathway for experienced professionals seeking to advance expertise through strategic leadership, applied research and business decisions.',
+      image: program.image,
+      imageAlt: program.title,
+      keywords: ['DBA program', 'Doctor of Business Administration', 'executive doctorate', 'CademyX'],
       canonical: '/programs/dba-program',
-      type: 'article',
     });
   }
 
-  const cleanDescription =
-    program.description.length > 155
-      ? `${program.description.slice(0, 152)}...`
-      : program.description;
+  const { title, description } = getProgramSeo(program);
 
   return constructMetadata({
-    title: `${program.title} (${program.category}) — Curriculum, Eligibility & Advisory`,
-    description: cleanDescription,
+    title,
+    description,
+    image: program.image,
+    imageAlt: `${program.title} — ${program.category} program guidance by CademyX`,
+    keywords: [
+      program.title,
+      `${program.title} admission`,
+      `${program.title} eligibility`,
+      program.discipline || program.category,
+      'CademyX',
+    ],
     canonical: `/programs/${program.slug}`,
-    type: 'article',
   });
 }
 
@@ -124,6 +140,23 @@ function ProgramDetailLoadingSkeleton() {
   );
 }
 
+/** Mirrors the visible breadcrumb trail rendered in the program hero. */
+function getProgramBreadcrumbs(program: Program) {
+  const trail = [
+    { name: 'Home', path: '/' },
+    { name: 'Programs', path: '/programs' },
+  ];
+  if (
+    program.categorySlug &&
+    program.category !== 'Doctorate' &&
+    program.category !== 'Certifications'
+  ) {
+    trail.push({ name: program.category, path: `/program-categories/${program.categorySlug}` });
+  }
+  trail.push({ name: program.title, path: `/programs/${program.slug}` });
+  return trail;
+}
+
 async function ProgramDetailContent({
   params,
 }: ProgramDetailPageProps) {
@@ -139,33 +172,25 @@ async function ProgramDetailContent({
     notFound();
   }
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://cademyx.com').replace(/\/+$/, '');
-
-  // Program-specific JSON-LD structured data
-  const programJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'EducationalOccupationalProgram',
-    name: program.title,
-    description: program.description,
-    educationalProgramMode: program.format || 'Full-Time Degree Track',
-    timeToComplete: program.duration || undefined,
-    occupationalCategory: program.discipline || undefined,
-    programPrerequisites: program.eligibility || undefined,
-    url: `${siteUrl}/programs/${program.slug}`,
-    provider: {
-      '@type': 'EducationalOrganization',
-      name: BRAND.name,
-      url: siteUrl,
-    },
-  };
+  const serviceJsonLd = buildProgramServiceJsonLd(program);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(getProgramBreadcrumbs(program));
+  const structuredData = (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
+      />
+    </>
+  );
 
   if (slug === 'honorary-doctorate') {
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(programJsonLd) }}
-        />
+        {structuredData}
         <HonoraryDoctorateDetails program={program} />
       </>
     );
@@ -174,10 +199,7 @@ async function ProgramDetailContent({
   if (slug === 'phd-admission-program') {
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(programJsonLd) }}
-        />
+        {structuredData}
         <PhdAdmissionDetails program={program} />
       </>
     );
@@ -186,10 +208,7 @@ async function ProgramDetailContent({
   if (slug === 'dba-program') {
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(programJsonLd) }}
-        />
+        {structuredData}
         <DbaProgramDetails program={program} />
       </>
     );
@@ -197,10 +216,7 @@ async function ProgramDetailContent({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(programJsonLd) }}
-      />
+      {structuredData}
       <ProgramDetails program={program} />
     </>
   );
