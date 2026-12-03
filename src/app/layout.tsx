@@ -63,12 +63,12 @@ export const metadata: Metadata = {
   },
   // Search engine ownership verification.
   // google: <meta name="google-site-verification">; GOOGLE_SITE_VERIFICATION can override it.
-  // msvalidate.01: Bing Webmaster Tools, rendered only when BING_SITE_VERIFICATION is set.
+  // msvalidate.01: Bing Webmaster Tools; BING_SITE_VERIFICATION can override it.
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || 'kiaRvq1fRqokrGAuOcAT5b4HISPPWMt9JEgDOTz5g6s',
-    ...(process.env.BING_SITE_VERIFICATION
-      ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } }
-      : {}),
+    other: {
+      'msvalidate.01': process.env.BING_SITE_VERIFICATION || '6856ED598AB0AC6BDC37BF33A4B4F9F6',
+    },
   },
 };
 

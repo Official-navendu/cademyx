@@ -7,10 +7,10 @@
 
 | Status | Items |
 |---|---|
-| **Implemented and verified (local production build)** | <ul><li>`robots.txt` with explicit search-crawler and AI-training-crawler groups.</li><li>New `/llms.txt`.</li><li>IndexNow key file and submission script (dry run plus refusal-before-deploy tested).</li><li>Optional Bing `msvalidate.01` support.</li><li>`AboutPage` and `ContactPage` schema.</li><li>All 136 pages: HTTP 200 and identical HTML for Googlebot, Bingbot, OAI-SearchBot, PerplexityBot and GPTBot.</li><li>`tsc`, `eslint` and `next build` all pass.</li></ul> |
+| **Implemented and verified (local production build)** | <ul><li>`robots.txt` with explicit search-crawler and AI-training-crawler groups.</li><li>New `/llms.txt`.</li><li>IndexNow key file and submission script (dry run plus refusal-before-deploy tested).</li><li>Bing `msvalidate.01` verification tag.</li><li>`AboutPage` and `ContactPage` schema.</li><li>All 136 pages: HTTP 200 and identical HTML for Googlebot, Bingbot, OAI-SearchBot, PerplexityBot and GPTBot.</li><li>`tsc`, `eslint` and `next build` all pass.</li></ul> |
 | **Submitted** | **Nothing.** I made no Google Search Console, Bing Webmaster or IndexNow submission. The IndexNow script refuses to run until the key file is live, which it was not (HTTP 404 on production, because this change is not deployed). |
 | **Indexed and confirmed** | **Nothing confirmed.** Index status can only be confirmed in Google Search Console and Bing Webmaster Tools (URL Inspection). I have no access to either. |
-| **Pending owner verification** | <ul><li>Google Search Console: the meta tag is live. The owner still has to press **Verify** and submit the sitemap.</li><li>Bing Webmaster Tools: import from GSC, or set `BING_SITE_VERIFICATION`.</li><li>The AI-training crawler policy decision.</li></ul> |
+| **Pending owner verification** | <ul><li>Google Search Console: the meta tag is live. The owner still has to press **Verify** and submit the sitemap.</li><li>Bing Webmaster Tools: the tag ships with the next deploy; the owner then presses <b>Verify</b>.</li><li>The AI-training crawler policy decision.</li></ul> |
 | **Pending search engine processing** | Crawling and indexing of all 134 sitemap URLs after the owner submits the sitemap. The IndexNow pings after deploy. |
 | **Manual actions (owner)** | <ol><li>Deploy.</li><li>Fix the `www.cademyx.com` TLS / redirect.</li><li>Verify in GSC and submit the sitemap.</li><li>Add the site to Bing Webmaster.</li><li>Run `npm run indexnow` after deploy.</li><li>Decide on the placeholder testimonials.</li><li>Resolve the business-hours conflict.</li><li>Fix the program/category data mismatches.</li><li>Supply the content listed in Phase 8.</li></ol> |
 
@@ -58,7 +58,7 @@ Source: the live and local `sitemap.xml`, plus the routes in `src/app`, the redi
 
 ## Phase 4: Bing Webmaster Tools and IndexNow
 
-**Bing verification:** `layout.tsx` now renders `<meta name="msvalidate.01">` **only if** `BING_SITE_VERIFICATION` is set. No token was invented. The easiest route is to sign in to Bing Webmaster Tools, choose **Import from Google Search Console**, and skip the tag entirely. Otherwise, copy Bing's token into the Vercel env var `BING_SITE_VERIFICATION` and redeploy. Once verified, submit `https://cademyx.com/sitemap.xml` in Bing as well.
+**Bing verification:** `layout.tsx` renders `<meta name="msvalidate.01" content="6856ED598AB0AC6BDC37BF33A4B4F9F6">`, the token you supplied, on every page. It can be overridden with `BING_SITE_VERIFICATION`. After deploying, press **Verify** in Bing Webmaster Tools, then submit `https://cademyx.com/sitemap.xml` there too.
 
 **IndexNow (implemented):**
 
@@ -152,7 +152,7 @@ Full detail is in `CADEMYX_AI_SEARCH_READINESS.md`. In short:
 | `scripts/indexnow.mjs` | **New.** Change-aware IndexNow submitter. |
 | `package.json` | Added the `"indexnow"` script. |
 | `.gitignore` | Ignores `/.indexnow/` (local state and logs). |
-| `src/app/layout.tsx` | Optional Bing `msvalidate.01` from `BING_SITE_VERIFICATION`. The Google tag is unchanged. |
+| `src/app/layout.tsx` | Bing `msvalidate.01` tag (owner-supplied token, overridable with `BING_SITE_VERIFICATION`). The Google tag is unchanged. |
 | `src/lib/schema.ts` | Added `buildWebPageJsonLd()`. |
 | `src/app/about/page.tsx`, `src/app/contact/page.tsx` | Added `AboutPage` / `ContactPage` JSON-LD. Title and description were moved into constants with the same values. |
 
