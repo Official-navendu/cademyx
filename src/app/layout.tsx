@@ -80,7 +80,11 @@ export default function RootLayout({
   const orgJsonLd = buildOrganizationJsonLd();
 
   return (
-    <html lang="en-IN" className={`${plusJakartaSans.variable} font-sans scroll-smooth`}>
+    <html
+      lang="en-IN"
+      data-scroll-behavior="smooth"
+      className={`${plusJakartaSans.variable} font-sans scroll-smooth`}
+    >
       <head>
         <script
           type="application/ld+json"

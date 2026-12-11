@@ -11,7 +11,7 @@ export interface CalendlySchedulerProps {
 }
 
 const DEFAULT_CALENDLY_URL =
-  process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/cademyxedu/30min';
+  process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/cademyx-info/30min';
 
 const noopSubscribe = () => () => {};
 
