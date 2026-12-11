@@ -43,16 +43,65 @@ export async function generateMetadata({
   }
 
   const parsedDate = Date.parse(post.publishedAt);
+  const isoDate = post.publishedDateIso
+    ? `${post.publishedDateIso}T00:00:00.000Z`
+    : Number.isNaN(parsedDate)
+      ? undefined
+      : new Date(parsedDate).toISOString();
 
   return constructMetadata({
     title: post.seoTitle ?? `${truncateSeoText(post.title, 50).replace(/…$/, '')} | CademyX`,
     description: post.seoDescription ?? truncateSeoText(post.excerpt, 158),
     image: post.coverImage,
-    imageAlt: post.title,
+    imageAlt: post.coverImageAlt || post.title,
     keywords: [...(post.keywords ?? []), post.category, 'CademyX'],
     canonical: `/blog/${post.slug}`,
     type: 'article',
-    ...(Number.isNaN(parsedDate) ? {} : { publishedTime: new Date(parsedDate).toISOString() }),
+    ...(isoDate ? { publishedTime: isoDate } : {}),
+  });
+}
+
+function renderInlineLinks(text: string): React.ReactNode {
+  const linkParts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return linkParts.map((segment, idx) => {
+    const match = segment.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (match) {
+      const [, label, href] = match;
+      return (
+        <Link
+          key={idx}
+          href={href}
+          className="text-[#182A9A] underline decoration-[#182A9A]/40 underline-offset-2 hover:text-[#101F70] hover:decoration-[#101F70] transition-colors"
+        >
+          {label}
+        </Link>
+      );
+    }
+    const italicParts = segment.split(/(\*[^*]+\*)/g);
+    return italicParts.map((part, iIdx) => {
+      if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+        return (
+          <em key={`${idx}-${iIdx}`} className="italic">
+            {part.slice(1, -1)}
+          </em>
+        );
+      }
+      return part;
+    });
+  });
+}
+
+function renderInlineBold(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="font-bold text-[#101F70]">
+          {renderInlineLinks(part.slice(2, -2))}
+        </strong>
+      );
+    }
+    return <span key={idx}>{renderInlineLinks(part)}</span>;
   });
 }
 
@@ -100,13 +149,17 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
   const siteUrl = getSiteUrl();
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
   const parsedDate = Date.parse(post.publishedAt);
-  const isoDate = Number.isNaN(parsedDate) ? undefined : new Date(parsedDate).toISOString();
+  const isoDate = post.publishedDateIso
+    ? `${post.publishedDateIso}T00:00:00.000Z`
+    : Number.isNaN(parsedDate)
+      ? undefined
+      : new Date(parsedDate).toISOString();
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    description: post.excerpt,
+    description: post.seoDescription || post.excerpt,
     image: `${siteUrl}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}`,
     ...(isoDate ? { datePublished: isoDate, dateModified: isoDate } : {}),
     author: {
@@ -209,7 +262,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
               <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#DCE3FF] shadow-xl bg-[#101F70]">
                 <Image
                   src={post.coverImage}
-                  alt={post.title}
+                  alt={post.coverImageAlt || post.title}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 65vw"
@@ -235,6 +288,17 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
                 </div>
               )}
 
+              {/* Article Introduction Paragraphs */}
+              {post.introParagraphs && post.introParagraphs.length > 0 && (
+                <div className="prose prose-slate max-w-none space-y-4 text-[#26345C] leading-relaxed">
+                  {post.introParagraphs.map((p, pIdx) => (
+                    <p key={pIdx} className="text-base sm:text-lg text-[#26345C] leading-relaxed">
+                      {renderInlineBold(p)}
+                    </p>
+                  ))}
+                </div>
+              )}
+
               {/* Structured Article Sections */}
               <div className="prose prose-slate max-w-none space-y-10 text-[#26345C] leading-relaxed">
                 {post.content.map((sec) => (
@@ -255,7 +319,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
 
                     {sec.paragraphs.map((p, pIdx) => (
                       <p key={pIdx} className="text-base sm:text-lg text-[#26345C] leading-relaxed">
-                        {p}
+                        {renderInlineBold(p)}
                       </p>
                     ))}
 
@@ -282,10 +346,110 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
                             className="flex items-start gap-2.5 text-sm sm:text-base text-[#26345C]"
                           >
                             <span className="w-2 h-2 rounded-full bg-[#182A9A] mt-2 shrink-0" />
-                            <span>{point}</span>
+                            <span>{renderInlineBold(point)}</span>
                           </li>
                         ))}
                       </ul>
+                    )}
+
+                    {/* Comparison Table */}
+                    {sec.table && (
+                      <div className="my-6 overflow-x-auto rounded-xl border border-[#DCE3FF] shadow-xs">
+                        <table className="w-full text-left border-collapse text-sm sm:text-base">
+                          <thead>
+                            <tr className="bg-[#101F70] text-white">
+                              {sec.table.headers.map((header, hIdx) => (
+                                <th
+                                  key={hIdx}
+                                  scope="col"
+                                  className="px-4 py-3 font-bold text-xs sm:text-sm uppercase tracking-wider border-b border-[#DCE3FF]/30"
+                                >
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#DCE3FF] bg-white">
+                            {sec.table.rows.map((row, rIdx) => (
+                              <tr
+                                key={rIdx}
+                                className={rIdx % 2 === 1 ? 'bg-[#F3F5FF]/50' : 'bg-white'}
+                              >
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    className={`px-4 py-3 align-top text-[#26345C] ${
+                                      cIdx === 0 ? 'font-bold text-[#101F70]' : ''
+                                    }`}
+                                  >
+                                    {renderInlineBold(cell)}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+
+                    {/* Subsections */}
+                    {sec.subsections && sec.subsections.length > 0 && (
+                      <div className="space-y-6 pt-2">
+                        {sec.subsections.map((sub, subIdx) => (
+                          <div key={subIdx} className="space-y-3">
+                            <h3 className="text-lg sm:text-xl font-bold text-[#101F70] tracking-tight">
+                              {sub.heading}
+                            </h3>
+                            {sub.paragraphs.map((sp, spIdx) => (
+                              <p
+                                key={spIdx}
+                                className="text-base sm:text-lg text-[#26345C] leading-relaxed"
+                              >
+                                {renderInlineBold(sp)}
+                              </p>
+                            ))}
+                            {sub.bulletPoints && sub.bulletPoints.length > 0 && (
+                              <ul className="my-3 space-y-2 bg-[#F3F5FF]/60 p-5 rounded-xl border border-[#DCE3FF]">
+                                {sub.bulletPoints.map((spoint, sptIdx) => (
+                                  <li
+                                    key={sptIdx}
+                                    className="flex items-start gap-2.5 text-sm sm:text-base text-[#26345C]"
+                                  >
+                                    <span className="w-2 h-2 rounded-full bg-[#182A9A] mt-2 shrink-0" />
+                                    <span>{renderInlineBold(spoint)}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            {sub.orderedList && sub.orderedList.length > 0 && (
+                              <ol className="my-3 space-y-2 bg-[#F3F5FF]/60 p-5 rounded-xl border border-[#DCE3FF] list-decimal list-inside">
+                                {sub.orderedList.map((item, oIdx) => (
+                                  <li
+                                    key={oIdx}
+                                    className="text-sm sm:text-base text-[#26345C] leading-relaxed"
+                                  >
+                                    {renderInlineBold(item)}
+                                  </li>
+                                ))}
+                              </ol>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Closing Paragraphs */}
+                    {sec.closingParagraphs && sec.closingParagraphs.length > 0 && (
+                      <div className="space-y-4 pt-2">
+                        {sec.closingParagraphs.map((cp, cpIdx) => (
+                          <p
+                            key={cpIdx}
+                            className="text-base sm:text-lg text-[#26345C] leading-relaxed"
+                          >
+                            {renderInlineBold(cp)}
+                          </p>
+                        ))}
+                      </div>
                     )}
                   </section>
                 ))}

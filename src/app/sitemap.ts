@@ -75,9 +75,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Editorial guides and blog posts with verified publication dates
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => {
     const parsedDate = Date.parse(post.publishedAt);
+    const lastModified =
+      post.publishedDateIso ||
+      (Number.isNaN(parsedDate) ? undefined : new Date(parsedDate).toISOString().split('T')[0]);
     return {
       url: `${baseUrl}/blog/${post.slug}`,
-      ...(Number.isNaN(parsedDate) ? {} : { lastModified: new Date(parsedDate).toISOString().split('T')[0] }),
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: 'monthly',
       priority: 0.75,
     };

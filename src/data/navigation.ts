@@ -5,7 +5,6 @@ import { programs } from '@/data/programs';
 export const headerNavigation: HeaderNavigation = {
   brandName: 'CademyX',
   links: [
-    { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Programs', href: '/programs' },
     { label: 'Blog', href: '/blog' },

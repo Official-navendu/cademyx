@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { DesktopNavigation } from './DesktopNavigation';
 import { MobileNavigation } from './MobileNavigation';
+import { HeaderSearch } from './HeaderSearch';
 import { cn } from '@/lib/utils';
 
 export const SiteHeader: React.FC = () => {
@@ -49,12 +50,12 @@ export const SiteHeader: React.FC = () => {
             : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5'
         )}
       >
-        <div className="flex items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 lg:gap-4">
           {/* Official CademyX Header Logo (/assets/logo.png) */}
           <Link
             href="/"
             className="flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-[#182A9A] rounded-md transition-transform duration-300 hover:scale-[1.02] shrink-0"
-            aria-label="CademyX — We Setup the Academic Matrix of Your True Aim."
+            aria-label="CademyX Home"
           >
             <Image
               src="/assets/logo.png"
@@ -71,11 +72,14 @@ export const SiteHeader: React.FC = () => {
             />
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation (includes Search Bar between Contact and CTA) */}
           <DesktopNavigation />
 
-          {/* Mobile Navigation Toggle */}
-          <MobileNavigation />
+          {/* Mobile & Tablet Search + Navigation Toggle */}
+          <div className="lg:hidden flex items-center gap-1">
+            <HeaderSearch variant="mobile" />
+            <MobileNavigation />
+          </div>
         </div>
 
         {/* Subtle Bottom Blue Accent Line: Smoothly fades out in capsule mode */}

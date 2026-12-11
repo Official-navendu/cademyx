@@ -7,6 +7,7 @@ import { ChevronDown } from 'lucide-react';
 import { headerNavigation } from '@/data/navigation';
 import { Button } from '@/components/ui/Button';
 import { ProgramsMegaMenu } from './ProgramsMegaMenu';
+import { HeaderSearch } from './HeaderSearch';
 import { cn } from '@/lib/utils';
 
 export const DesktopNavigation: React.FC = () => {
@@ -146,14 +147,21 @@ export const DesktopNavigation: React.FC = () => {
         })}
 
         <div
-          className="ml-2 xl:ml-4 pl-2 xl:pl-4 border-l border-[#DCE3FF]"
+          className="ml-1.5 xl:ml-3 pl-2 xl:pl-3 border-l border-[#DCE3FF]"
+          onMouseEnter={handleUnrelatedItemEnter}
+        >
+          <HeaderSearch variant="desktop" />
+        </div>
+
+        <div
+          className="ml-1.5 xl:ml-3"
           onMouseEnter={handleUnrelatedItemEnter}
         >
           <Button
             href={headerNavigation.ctaButton.href}
             variant="gold"
             size="sm"
-            className="shadow-sm font-bold text-xs xl:text-sm px-3 py-1.5 xl:px-4 xl:py-2"
+            className="shadow-sm font-bold text-xs xl:text-sm px-3 py-1.5 xl:px-4 xl:py-2 whitespace-nowrap"
             onClick={handleUnrelatedItemEnter}
           >
             {headerNavigation.ctaButton.label}

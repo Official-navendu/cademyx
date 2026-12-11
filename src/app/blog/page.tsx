@@ -26,6 +26,7 @@ export const metadata = constructMetadata({
 export default function BlogListingPage() {
   const posts = getAllBlogPosts();
   const featuredPost = posts[0];
+  const otherPosts = posts.slice(1);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Blog', path: '/blog' },
@@ -140,7 +141,7 @@ export default function BlogListingPage() {
                 <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[260px] sm:min-h-[340px] overflow-hidden bg-[#101F70]">
                   <Image
                     src={featuredPost.coverImage}
-                    alt={featuredPost.title}
+                    alt={featuredPost.coverImageAlt || featuredPost.title}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -185,20 +186,22 @@ export default function BlogListingPage() {
                       {featuredPost.excerpt}
                     </p>
 
-                    {/* Takeaway Badges Preview */}
-                    <div className="mt-6 pt-5 border-t border-[#DCE3FF]/40 space-y-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#6573A8] block">
-                        Core Takeaways:
-                      </span>
-                      <ul className="space-y-1.5 text-xs text-[#26345C]">
-                        {featuredPost.keyTakeaways.slice(0, 2).map((takeaway, idx) => (
-                          <li key={idx} className="flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#182A9A] mt-1.5 shrink-0" />
-                            <span>{takeaway}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    {/* Takeaway Badges Preview (when present) */}
+                    {featuredPost.keyTakeaways.length > 0 && (
+                      <div className="mt-6 pt-5 border-t border-[#DCE3FF]/40 space-y-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#6573A8] block">
+                          Core Takeaways:
+                        </span>
+                        <ul className="space-y-1.5 text-xs text-[#26345C]">
+                          {featuredPost.keyTakeaways.slice(0, 2).map((takeaway, idx) => (
+                            <li key={idx} className="flex items-start gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#182A9A] mt-1.5 shrink-0" />
+                              <span>{takeaway}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
 
                   {/* Author & CTA */}
@@ -235,6 +238,75 @@ export default function BlogListingPage() {
               <p className="text-sm text-[#6573A8] mt-1">
                 Editorial analyses are currently being reviewed by the CademyX advisory board.
               </p>
+            </div>
+          )}
+
+          {/* Additional Published Articles Grid */}
+          {otherPosts.length > 0 && (
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+              {otherPosts.map((post) => (
+                <article
+                  key={post.slug}
+                  className="group bg-white rounded-2xl border border-[#DCE3FF] hover:border-[#182A9A] shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#101F70]">
+                    <Image
+                      src={post.coverImage}
+                      alt={post.coverImageAlt || post.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute top-3 left-3 z-10">
+                      <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#101F70]/90 text-[#DCE3FF] border border-[#DCE3FF]/50 backdrop-blur-md shadow-xs">
+                        {post.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex flex-col flex-1 justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#6573A8] mb-3">
+                        <span className="inline-flex items-center gap-1.5 font-medium">
+                          <Calendar className="w-3.5 h-3.5 text-[#182A9A]" />
+                          {post.publishedAt}
+                        </span>
+                        <span>•</span>
+                        <span className="inline-flex items-center gap-1.5 font-medium">
+                          <Clock className="w-3.5 h-3.5 text-[#182A9A]" />
+                          {post.readTime}
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg sm:text-xl font-extrabold text-[#101F70] group-hover:text-[#182A9A] leading-snug transition-colors">
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          className="focus-visible:outline-2 focus-visible:outline-[#182A9A] rounded-sm hover:underline decoration-[#182A9A] underline-offset-4"
+                        >
+                          {post.title}
+                        </Link>
+                      </h3>
+
+                      <p className="mt-3 text-sm text-[#26345C] leading-relaxed font-normal line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-[#DCE3FF]/40 flex flex-wrap items-center justify-between gap-3">
+                      <div className="text-xs font-bold text-[#101F70]">
+                        {post.author.name}
+                      </div>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#182A9A] hover:bg-[#101F70] text-white font-bold text-xs shadow-sm transition-all"
+                      >
+                        <span>Read Article</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           )}
         </Container>
